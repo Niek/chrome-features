@@ -165,8 +165,7 @@
  numbers instead of aborting the import.
  TODO(crbug.com/40742746) Remove once launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableKeyboardAccessoryOnSearchFields</td><td><pre> When enabled, the Keyboard Accessory on Android will be shown for search
  fields if any filling sources (e.g. fallback sheets or autofill) are
- available.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableNonAffiliatedLoyaltyCardsFilling</td><td><pre> When enabled, Autofill will help users fill in non-affiliated loyalty cards
- on loyalty card only fields.</pre></td><td>✅</td></tr><tr><td class="name">AutofillEnableOneTimeCodeHeuristics</td><td><pre> When enabled, Autofill will use heuristics to identify OTP fields.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableSkippingUnrecognizedAttribute</td><td><pre> Kill switch: If enabled, <code>AutofillField</code> may not suppress suggestions on
+ available.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableOneTimeCodeHeuristics</td><td><pre> When enabled, Autofill will use heuristics to identify OTP fields.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableSkippingUnrecognizedAttribute</td><td><pre> Kill switch: If enabled, <code>AutofillField</code> may not suppress suggestions on
  field that has autocomplete=unrecognized attribute.</pre></td><td>✅</td></tr><tr><td class="name">AutofillEnableWalletDisclosureNoticePublicPass</td><td><pre> When enabled, shows the Wallet Disclosure Notice after submitting a form with
  a public pass.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableWalletReminderNoticePublicPass</td><td><pre> When enabled, shows the Wallet Reminder Notice after submitting a form with a
  non-private (public) pass.</pre></td><td>❌</td></tr><tr><td class="name">AutofillExtendZipCodeValidation</td><td><pre> Enables extended zip code validation.
@@ -579,19 +578,26 @@
  kIsolateOriginsFieldTrialParamName.</pre></td><td>❌</td></tr><tr><td class="name">IsolateSandboxedIframes</td><td><pre> Allow process isolation of iframes with the &#039;sandbox&#039; attribute set. Whether
  or not such an iframe will be isolated may depend on options specified with
  the attribute. Note: At present, only iframes with origin-restricted
- sandboxes are isolated.</pre></td><td>✅</td></tr><tr><td class="name">IsolatesPriorityBestEffortWhenHidden</td><td><pre> When enabled, forces the priority of isolates in hidden renderers to
- best-effort, overriding the effect of kIsolatesPriorityUseProcessPriority
- (isolates in visible renderer will still get their priority derived from
- process priority).</pre></td><td>❌</td></tr><tr><td class="name">IsolatesPriorityUseProcessPriority</td><td><pre> When enabled, derives isolate priority from the more granular process
+ sandboxes are isolated.</pre></td><td>✅</td></tr><tr><td class="name">IsolatesPriorityUseProcessPriority</td><td><pre> When enabled, derives isolate priority from the more granular process
  priority (user-blocking, user-visible, best-effort) instead of renderer
  visibility (visible, hidden).
 
  Subtlety: A renderer hosting a hidden frame playing audio will have
  user-blocking priority. Without this feature, an isolate in this renderer
  would have best-effort priority (derived from the visibility), whereas with
- the feature it would be user-blocking. To keep isolates in hidden renderers
- at best-effort priority, but otherwise use the process priority, enable this
- feature along with &quot;IsolatesPriorityBestEffortWhenHidden&quot;.</pre></td><td>❌</td></tr><tr><td class="name">IsolateSubframeErrorPages</td><td><pre> Enables process isolation for subframe error pages. See
+ the feature it would be user-blocking.</pre></td><td>❌</td></tr><tr><td class="name">IsolatesPriorityUserVisibleAsBestEffort</td><td><pre> When enabled along with kIsolatesPriorityUseProcessPriority, renderers with
+ user-visible process priority get best-effort isolate priority. In v8, the
+ user-visible and best-effort isolate priorities only differ in memory-saving
+ GC behaviour (memory-optimized GC and memory reducer activation), so this
+ keeps the memory savings of best-effort isolates for renderers that are not
+ user-blocking (e.g. hidden renderers loading in the background), while still
+ deriving isolate priority from process priority.
+
+ Works best with the performance_manager kPMProcessPriorityPolicy param
+ &quot;audible_frame_user_visible_priority&quot; (kAudibleFrameUserVisiblePriority) set
+ to true: otherwise, hidden renderers playing audio have user-blocking
+ process priority, so they get user-blocking isolates and lose the memory
+ savings.</pre></td><td>❌</td></tr><tr><td class="name">IsolateSubframeErrorPages</td><td><pre> Enables process isolation for subframe error pages. See
  <a href="https://crbug.com/40134629">https://crbug.com/40134629</a>. Note that subframe error page isolation is still
  turned off when partial site isolation is disabled, e.g., on low-memory
  Android devices; see SiteIsolationPolicy::IsErrorPageIsolationEnabled().</pre></td><td>✅</td></tr><tr><td class="name">JointMediaOptimizer</td><td><pre> Enable the prototype global optimization of tuneables via finch.  See
@@ -1453,7 +1459,7 @@
  see <a href="http://crbug.com/556789070">http://crbug.com/556789070</a>.</pre></td><td>✅</td></tr><tr><td class="name">FocusRingRespectExplicitOutlineColorInDarkMode</td><td><pre> Respects explicit outline colors for focus rings in dark mode and uses
  an off-white default. <a href="https://issues.chromium.org/issues/480978106">https://issues.chromium.org/issues/480978106</a></pre></td><td>✅</td></tr><tr><td class="name">FontAccess</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontationsPrinting</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">FontDataServiceForCSSLocalFonts</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontFaceCapabilitiesRangeValidation</td><td><pre> Kill switch for <a href="https://crbug.com/589815780">https://crbug.com/589815780</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFallbackMultiplePriorityFonts</td><td><pre> Kill switch for <a href="https://crbug.com/579721442">https://crbug.com/579721442</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFallbackPreferContentLocale</td><td><pre> Kill switch for <a href="https://crbug.com/582409909">https://crbug.com/582409909</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFamilyPostscriptMatchingCTMigration</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontFamilyStyleMatchingCTMigration</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontFormatAvar2</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">FontNonNullPrimaryFont</td><td><pre> <a href="https://crbug.com/40083285">https://crbug.com/40083285</a></pre></td><td>✅</td></tr><tr><td class="name">FontPrewarmerShutdownFallback</td><td><pre> Kill switch for <a href="https://crbug.com/489865845">https://crbug.com/489865845</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontSinglePassTextIntercepts</td><td><pre> Kill switch for <a href="https://crbug.com/590484039">https://crbug.com/590484039</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontUniqueNameTypefaceCache</td><td><pre> crbug.com/325826179</pre></td><td>✅</td></tr><tr><td class="name">FontVariableItalicAxis</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ForceDarkRespectsColorSchemeOnly</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ForcedColors</td><td><pre> TODO(crbug.com/1231644): This flag is being kept (even though the
  feature has shipped) until there are settings to allow users to
- customize the feature.</pre></td><td>✅</td></tr><tr><td class="name">ForceEagerMeasureMemory</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ForceReduceMotion</td><td><pre> <a href="https://github.com/flackr/reduce-motion/blob/main/explainer.md">https://github.com/flackr/reduce-motion/blob/main/explainer.md</a></pre></td><td>❌</td></tr><tr><td class="name">ForwardReasonToFetchBodyAbort</td><td><pre> Flag for rolling out the standardized behavior where fetch calls are
+ customize the feature.</pre></td><td>✅</td></tr><tr><td class="name">ForceEagerMeasureMemory</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ForceReduceMotion</td><td><pre> <a href="https://github.com/flackr/reduce-motion/blob/main/explainer.md">https://github.com/flackr/reduce-motion/blob/main/explainer.md</a></pre></td><td>❌</td></tr><tr><td class="name">FormSubmissionSandboxCheckBeforeFormData</td><td><pre> Kill switch for early formdata/dialog blocking. crbug.com/574302196.</pre></td><td>✅</td></tr><tr><td class="name">ForwardReasonToFetchBodyAbort</td><td><pre> Flag for rolling out the standardized behavior where fetch calls are
  rejected with the reason provided to the abort controller, if one was
  provided. See crbug.com/502133195</pre></td><td>✅</td></tr><tr><td class="name">FractionalScrollOffsets</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FractionalScrollOffsetsForWebAPI</td><td><pre> <a href="https://crbug.com/40384509">https://crbug.com/40384509</a>.</pre></td><td>❌</td></tr><tr><td class="name">FragmentedBoxVisualOverflow</td><td><pre> Kill switch for <a href="https://crbug.com/581341594">https://crbug.com/581341594</a>.</pre></td><td>✅</td></tr><tr><td class="name">FragmentedOofInCb</td><td><pre> Generate layout fragments for out-of-flow positioned elements as
  children of their actual containing block - ALSO when inside block
@@ -1478,7 +1484,7 @@
  getElementsByName().
  This was added in M141 and can be removed after M143.
  <a href="https://issues.chromium.org/issues/40502558">https://issues.chromium.org/issues/40502558</a></pre></td><td>✅</td></tr><tr><td class="name">GetTargetRangesRetargeting</td><td><pre> Performs retargeting on the output of InputEvent.getTargetRanges() to
- prevent leaking nodes in shadow roots.</pre></td><td>✅</td></tr><tr><td class="name">GetUserMediaEchoCancellationModes</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">GlobalPrivacyControl</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">GlobalPrivacyControlApi</td><td><pre> Gates the navigator.globalPrivacyControl JavaScript API.</pre></td><td>❌</td></tr><tr><td class="name">GlobalPrivacyControlForce</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">GraphemeClusterBoundsCheck</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">GroupEffect</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HandleShadowDOMInSubstringUtil</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HandwritingRecognition</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HarfBuzzSharedFontTables</td><td><pre> Kill switch for crbug.com/576572140: HarfBuzz and HarfRust read a
+ prevent leaking nodes in shadow roots.</pre></td><td>✅</td></tr><tr><td class="name">GetUserMediaEchoCancellationModes</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">GlobalPrivacyControl</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">GlobalPrivacyControlApi</td><td><pre> Gates the navigator.globalPrivacyControl JavaScript API.</pre></td><td>✅</td></tr><tr><td class="name">GlobalPrivacyControlForce</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">GraphemeClusterBoundsCheck</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">GroupEffect</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HandleShadowDOMInSubstringUtil</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HandwritingRecognition</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HarfBuzzSharedFontTables</td><td><pre> Kill switch for crbug.com/576572140: HarfBuzz and HarfRust read a
  font&#039;s tables from the SkData that SkTypeface::copyTableData() hands
  out, which CoreText and DirectWrite typefaces provide without copying
  the table. When disabled, every face gets its own copy of each table.</pre></td><td>✅</td></tr><tr><td class="name">HarfRustShaping</td><td><pre> crbug.com/427409139</pre></td><td>❌</td></tr><tr><td class="name">HasUAVisualTransition</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HeadingOffset</td><td><pre> TODO(crbug.com/333628468): Enables the <code>headingoffset</code> and
@@ -1688,7 +1694,11 @@
  The Notification Center on Mac OS X does not support content images.</pre></td><td>❌</td></tr><tr><td class="name">Notifications</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">NotificationTriggers</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">NotifySelectionControllerOnUnchangedSelection</td><td><pre> Notify selection controller of selection changes even when the new
  selection matches the old selection, keeping the selection state in
  sync. This flag ships in M151 and can be removed in M153.</pre></td><td>✅</td></tr><tr><td class="name">NumberInputFullWidthChars</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">OfflineAudioContextIncrementalRendering</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">OffscreenCanvasGetContextAttributes</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">OffsetMappingReuseFullWidthSpaceFix</td><td><pre>See crbug.com/512385682</pre></td><td>✅</td></tr><tr><td class="name">OffsetMappingSkipPseudoElement</td><td><pre> <a href="https://crbug.com/591079666">https://crbug.com/591079666</a></pre></td><td>✅</td></tr><tr><td class="name">OffsetPathTransformUpdateFix</td><td><pre> Kill switch for a fix to offset-path transform invalidation for
- <a href="https://crbug.com/463409688">https://crbug.com/463409688</a>.</pre></td><td>✅</td></tr><tr><td class="name">OmitBlurEventOnElementRemoval</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">OmitSubframeDetachmentEventsOnRemoval</td><td><pre> iframes send pagehide/unload/visibilitychange when removed.
+ <a href="https://crbug.com/463409688">https://crbug.com/463409688</a>.</pre></td><td>✅</td></tr><tr><td class="name">OmitBlurEventOnElementRemoval</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">OmitBlurEventWhenScriptForbidden</td><td><pre> Killswitch M161 for <a href="https://crbug.com/593057701">https://crbug.com/593057701</a>. Omits synchronous
+ blur/change events on element removal while script is forbidden and
+ forbids event dispatch while updating SVG &lt;use&gt; shadow trees.
+ Removable once <code>ScriptForbiddenScope</code> blocks all script execution or
+ <code>OmitBlurEventOnElementRemoval</code> ships.</pre></td><td>✅</td></tr><tr><td class="name">OmitSubframeDetachmentEventsOnRemoval</td><td><pre> iframes send pagehide/unload/visibilitychange when removed.
  This not spec-compliant, but might have web-compat consequences.
  This flag omits firing those events on element removal when the
  subframe shares an agent with the document the node is removed from.</pre></td><td>❌</td></tr><tr><td class="name">OnDeviceWebSpeechAvailable</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">OnDeviceWebSpeechQuality</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">OofLayoutRequiresSideEffects</td><td><pre> Skip layout of all out-of-flow positioned elements if side-effects are
@@ -1743,7 +1753,9 @@
  popover=auto. See <a href="https://crbug.com/499019927">https://crbug.com/499019927</a>.
  This shipped in M150, was disabled via Finch, and was re-enabled in
  M151. The behavior was tweaked slightly in M153, and milestones
- now happen twice as quickly, so the flag can be removed in M157.</pre></td><td>✅</td></tr><tr><td class="name">PopupWidgetRequiresUserActivation</td><td><pre> Kill switch for requiring and consuming transient user activation in
+ now happen twice as quickly, so the flag can be removed in M157.</pre></td><td>✅</td></tr><tr><td class="name">PopoverInvokerDocumentConfinement</td><td><pre> Ignores disconnected or cross-document popover/invoker links during
+ focus traversal. Disabling restores legacy handling of those links;
+ adjacent-focus APIs remain confined to their starting document.</pre></td><td>✅</td></tr><tr><td class="name">PopupWidgetRequiresUserActivation</td><td><pre> Kill switch for requiring and consuming transient user activation in
  the browser process when creating a form-control popup widget,
  guarding against compromised renderers opening popups without a user
  gesture.
@@ -2500,6 +2512,7 @@
             "user_color2": ""
         },
         "voice_typing_hotkey": "",
+        "voice_typing_on_device_enabled": "",
         "voice_typing_press_and_hold_hotkey": "",
         "voice_typing_settings": "",
         "web_app": {
@@ -2591,6 +2604,7 @@
         "reset_occurred": "",
         "reset_time": ""
     },
+    "demographics_birth_year_offset": "",
     "device_signals": {
         "consent_collection_enabled": "",
         "consent_received": "",
@@ -2729,7 +2743,6 @@
         },
         "extended_background_lifetime_urls": "",
         "extension_install_type_blocklist": "",
-        "force_install_with_search_or_new_tab_overrides_enabled": "",
         "global_shortcuts": {
             "portal_state": "",
             "uuid": ""
@@ -3061,6 +3074,7 @@
         "custom_links_visible": "",
         "doodle_murals_enabled": "",
         "enterprise_shortcuts_visible": "",
+        "focus_mode_enabled": "",
         "last_module_staleness_update": "",
         "last_shortcuts_staleness_update": "",
         "modules_auto_removal_disabled": "",
@@ -4042,7 +4056,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-        <strong>Updated</strong>: 2026-12-04. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
+        <strong>Updated</strong>: 2026-12-05. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
       </p>
     </div>
   </footer>
