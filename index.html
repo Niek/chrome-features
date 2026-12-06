@@ -1999,7 +1999,9 @@
  Android. Third-party tokens are allowed so that scripts injecting
  speculation rules cross-origin (e.g. performance libraries) can opt in.
  <a href="https://groups.google.com/a/chromium.org/g/blink-dev/c/YYBd-eksiE8">https://groups.google.com/a/chromium.org/g/blink-dev/c/YYBd-eksiE8</a></pre></td><td>❌</td></tr><tr><td class="name">SpellCheckChunking</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SpellCheckCustomDictionaryAPI</td><td><pre> API for accessing the Custom Dictionary for spell checking purpose.
- <a href="https://chromestatus.com/feature/6185007701557248">https://chromestatus.com/feature/6185007701557248</a></pre></td><td>❌</td></tr><tr><td class="name">SpellCheckSupported</td><td><pre> Enabled by embedders that provide a spell checker. This reflects the
+ <a href="https://chromestatus.com/feature/6185007701557248">https://chromestatus.com/feature/6185007701557248</a></pre></td><td>❌</td></tr><tr><td class="name">SpellcheckIDLDefaultBehavior</td><td><pre> Makes the spellcheck IDL getter follow the default spellcheck behavior
+ (true-by-default for text inputs, textareas and editing hosts) instead
+ of inheriting from every ancestor. See <a href="https://crbug.com/40866451">https://crbug.com/40866451</a></pre></td><td>✅</td></tr><tr><td class="name">SpellCheckSupported</td><td><pre> Enabled by embedders that provide a spell checker. This reflects the
  embedder&#039;s capability, not whether the user has spell checking turned
  on. The &quot;test&quot; status also enables it wherever Blink test features are
  enabled, e.g. in web tests, where content_shell provides a mock spell
@@ -4056,7 +4058,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-        <strong>Updated</strong>: 2026-12-05. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
+        <strong>Updated</strong>: 2026-12-06. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
       </p>
     </div>
   </footer>
