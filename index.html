@@ -290,7 +290,9 @@
  TODO(crbug.com/41482260): Clean up after May 5, 2027.</pre></td><td>✅</td></tr><tr><td class="name">AutofillServerExperimentalSignatures</td><td><pre> TODO(crbug.com/435646513) - Clean-up after feature lands at 100% Stable.
  Enables the new experimental server-side signatures for evaluation purposes.</pre></td><td>✅</td></tr><tr><td class="name">AutofillServerUploadMoreData</td><td><pre> Enables uploading of more data to the Autofill server to use for computing
  signatures: go/autofill-signatures-more-data.</pre></td><td>✅</td></tr><tr><td class="name">AutofillShowGmailOtpSuggestions</td><td><pre> When enabled, autofill suggestions for one-time passwords (OTPs) from Gmail
- are shown.</pre></td><td>❌</td></tr><tr><td class="name">AutofillStricterPhoneExtensionRegex</td><td><pre> When enabled, the PHONE_EXTENSION regex only matches &quot;ext&quot; as a token
+ are shown.</pre></td><td>❌</td></tr><tr><td class="name">AutofillSkipOtpFieldValueMatching</td><td><pre> Kill switch: When enabled, OTP suggestions are not filtered against the
+ trigger field&#039;s value or autofilled state.
+ TODO(crbug.com/593970001): Remove once safely rolled out.</pre></td><td>✅</td></tr><tr><td class="name">AutofillStricterPhoneExtensionRegex</td><td><pre> When enabled, the PHONE_EXTENSION regex only matches &quot;ext&quot; as a token
  (e.g. &quot;Ext.&quot;, &quot;phone_ext&quot;, &quot;phoneExt&quot;) and no longer matches words that
  merely contain it (e.g. &quot;text-8&quot;, &quot;next&quot;, &quot;extra&quot;, &quot;exterior&quot;). Such fields
  right after a phone number were misclassified as PHONE_HOME_EXTENSION.
@@ -831,7 +833,9 @@
  SiteInstanceGroup as the initiator.</pre></td><td>✅</td></tr><tr><td class="name">SiteIsolationForCrossOriginOpenerPolicy</td><td><pre> Controls whether to isolate sites of documents that specify an eligible
  Cross-Origin-Opener-Policy header.  Note that this is only intended to be
  used on Android, which does not use strict site isolation. See
- <a href="https://crbug.com/1018656">https://crbug.com/1018656</a>.</pre></td><td>❌</td></tr><tr><td class="name">SkipIPCChannelPausingForNonGuests</td><td><pre> When enabled, the IPC channel will not be paused when launching non-guest
+ <a href="https://crbug.com/1018656">https://crbug.com/1018656</a>.</pre></td><td>❌</td></tr><tr><td class="name">SkipHitTestForCanceledNonHoveringPointers</td><td><pre> Skips pointer hit-testing for canceled non-hovering active touches when
+ pointer dispatch is suppressed and the hit-test target is not needed.
+ Tracking bug: b/594642804.</pre></td><td>❌</td></tr><tr><td class="name">SkipIPCChannelPausingForNonGuests</td><td><pre> When enabled, the IPC channel will not be paused when launching non-guest
  renderer processes. This makes it possible for all kinds of mojo calls
  to be sent to the renderer process before OnProcessLaunched fires. When the
  feature is disabled, those messages are instead queued because the IPC
@@ -877,7 +881,7 @@
  when a new renderer process is needed. Currently, only background renderer
  processes are considered for reuse.</pre></td><td>✅</td></tr><tr><td class="name">TriggerNetworkDataMigration</td><td><pre> Enables migration of the network context data from <code>unsandboxed_data_path</code> to
  <code>data_path</code>. See the explanation in network_context.mojom.</pre></td><td>❌</td></tr><tr><td class="name">UACHOverrideBlank</td><td><pre> Changes behavior of User-Agent Client Hints to send blank headers when the
- User-Agent string is overridden, instead of disabling the headers altogether.</pre></td><td>❌</td></tr><tr><td class="name">UnframedIwa</td><td><pre> Enable the &#039;unframed&#039; display override for IWAs. go/unframed-explainer-doc.</pre></td><td>✅</td></tr><tr><td class="name">UnifiedAutoplay</td><td><pre> Enables the Unified Autoplay policy by overriding the platform&#039;s default
+ User-Agent string is overridden, instead of disabling the headers altogether.</pre></td><td>❌</td></tr><tr><td class="name">UnifiedAutoplay</td><td><pre> Enables the Unified Autoplay policy by overriding the platform&#039;s default
  autoplay policy.</pre></td><td>✅</td></tr><tr><td class="name">UnifiedOpaqueOriginTrustworthiness</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">UnloadBlocklisted</td><td><pre> If enabled, the usage of unload handlers causes a blocklisted reason for
  BFCache. The purpose is to capture their source location.</pre></td><td>❌</td></tr><tr><td class="name">UnrestrictedSharedArrayBuffer</td><td><pre> This feature is for a reverse Origin Trial, enabling SharedArrayBuffer for
  sites as they migrate towards requiring cross-origin isolation for these
@@ -1448,7 +1452,8 @@
  <a href="https://crbug.com/810288">https://crbug.com/810288</a></pre></td><td>❌</td></tr><tr><td class="name">FetchLaterAPI</td><td><pre> The Blink runtime-enabled feature name for the API&#039;s IDL.
  <a href="https://chromestatus.com/feature/4654499737632768">https://chromestatus.com/feature/4654499737632768</a></pre></td><td>✅</td></tr><tr><td class="name">FetchRetry</td><td><pre> The retry ability for Fetch keepalive requests.
  <a href="https://chromestatus.com/feature/5181984581877760">https://chromestatus.com/feature/5181984581877760</a></pre></td><td>❌</td></tr><tr><td class="name">FetchUploadStreaming</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">FileHandling</td><td><pre> Also enabled when blink::features::kFileHandlingAPI is overridden
- on the command line (or via chrome://flags).</pre></td><td>❌</td></tr><tr><td class="name">FilePickerEventsFix</td><td><pre> For &lt;input type=file&gt;, fires change event when same file is chosen
+ on the command line (or via chrome://flags).</pre></td><td>❌</td></tr><tr><td class="name">FileInputDropUsesDisplayName</td><td><pre> For &lt;input type=file&gt;, names files dropped on the input by their
+ display names instead of their paths&#039; basenames.</pre></td><td>✅</td></tr><tr><td class="name">FilePickerEventsFix</td><td><pre> For &lt;input type=file&gt;, fires change event when same file is chosen
  again, and retains files when cancel is pressed.</pre></td><td>✅</td></tr><tr><td class="name">FileSystem</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">FileSystemAccess</td><td><pre> Shared objects by OPFS and non-OPFS File System Access API.</pre></td><td>❌</td></tr><tr><td class="name">FileSystemAccessAPIExperimental</td><td><pre> In-development features for the File System Access API.</pre></td><td>❌</td></tr><tr><td class="name">FileSystemAccessGetCloudIdentifiers</td><td><pre> The FileSystemHandle.getCloudIdentifiers() method (see
  crbug.com/1443354).</pre></td><td>❌</td></tr><tr><td class="name">FileSystemAccessLocal</td><td><pre> Non-OPFS File System Access API.</pre></td><td>❌</td></tr><tr><td class="name">FileSystemAccessLockingScheme</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">FileSystemAccessOriginPrivate</td><td><pre> OPFS File System Access API.</pre></td><td>✅</td></tr><tr><td class="name">FileSystemAccessRevokeReadOnRemove</td><td><pre> When enabled, calling remove() on a FileSystemAccessHandle will also
  update the permission grants for the associated path. Restored after
@@ -1475,7 +1480,9 @@
  when its focused element was removed and focus was not explicitly
  moved since. <a href="https://github.com/whatwg/html/pull/13050">https://github.com/whatwg/html/pull/13050</a></pre></td><td>❌</td></tr><tr><td class="name">FocusRingOffsetAdjustedOuterRadius</td><td><pre> Offset adjust the focus ring&#039;s outer stroke radius.
  see <a href="http://crbug.com/556789070">http://crbug.com/556789070</a>.</pre></td><td>✅</td></tr><tr><td class="name">FocusRingRespectExplicitOutlineColorInDarkMode</td><td><pre> Respects explicit outline colors for focus rings in dark mode and uses
- an off-white default. <a href="https://issues.chromium.org/issues/480978106">https://issues.chromium.org/issues/480978106</a></pre></td><td>✅</td></tr><tr><td class="name">FontAccess</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontationsPrinting</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">FontDataServiceForCSSLocalFonts</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontFaceCacheStoredKeys</td><td><pre> Kill switch for <a href="https://crbug.com/591913150">https://crbug.com/591913150</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFaceCapabilitiesRangeValidation</td><td><pre> Kill switch for <a href="https://crbug.com/589815780">https://crbug.com/589815780</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFallbackMultiplePriorityFonts</td><td><pre> Kill switch for <a href="https://crbug.com/579721442">https://crbug.com/579721442</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFallbackPreferContentLocale</td><td><pre> Kill switch for <a href="https://crbug.com/582409909">https://crbug.com/582409909</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFamilyPostscriptMatchingCTMigration</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontFamilyStyleMatchingCTMigration</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontFormatAvar2</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">FontNonNullPrimaryFont</td><td><pre> <a href="https://crbug.com/40083285">https://crbug.com/40083285</a></pre></td><td>✅</td></tr><tr><td class="name">FontPrewarmerShutdownFallback</td><td><pre> Kill switch for <a href="https://crbug.com/489865845">https://crbug.com/489865845</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontSinglePassTextIntercepts</td><td><pre> Kill switch for <a href="https://crbug.com/590484039">https://crbug.com/590484039</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontUniqueNameTypefaceCache</td><td><pre> crbug.com/325826179</pre></td><td>✅</td></tr><tr><td class="name">FontVariableItalicAxis</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ForceDarkRespectsColorSchemeOnly</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ForcedColors</td><td><pre> TODO(crbug.com/1231644): This flag is being kept (even though the
+ an off-white default. <a href="https://issues.chromium.org/issues/480978106">https://issues.chromium.org/issues/480978106</a></pre></td><td>✅</td></tr><tr><td class="name">FontAccess</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontationsPrinting</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">FontDataServiceForCSSLocalFonts</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontFaceCacheStoredKeys</td><td><pre> Kill switch for <a href="https://crbug.com/591913150">https://crbug.com/591913150</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFaceCapabilitiesRangeValidation</td><td><pre> Kill switch for <a href="https://crbug.com/589815780">https://crbug.com/589815780</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFallbackMultiplePriorityFonts</td><td><pre> Kill switch for <a href="https://crbug.com/579721442">https://crbug.com/579721442</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFallbackPreferContentLocale</td><td><pre> Kill switch for <a href="https://crbug.com/582409909">https://crbug.com/582409909</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontFamilyPostscriptMatchingCTMigration</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontFamilyStyleMatchingCTMigration</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FontFormatAvar2</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">FontNonNullPrimaryFont</td><td><pre> <a href="https://crbug.com/40083285">https://crbug.com/40083285</a></pre></td><td>✅</td></tr><tr><td class="name">FontPrewarmerShutdownFallback</td><td><pre> Kill switch for <a href="https://crbug.com/489865845">https://crbug.com/489865845</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontSinglePassTextIntercepts</td><td><pre> Kill switch for <a href="https://crbug.com/590484039">https://crbug.com/590484039</a>.</pre></td><td>✅</td></tr><tr><td class="name">FontUniqueNameTypefaceCache</td><td><pre> crbug.com/325826179</pre></td><td>✅</td></tr><tr><td class="name">FontVariableItalicAxis</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ForbidFrameOwnerInUserAgentShadowTree</td><td><pre> Kill switch for <a href="https://crbug.com/594466352">https://crbug.com/594466352</a>. Forbids inserting
+ HTMLFrameOwnerElement into user-agent shadow trees via a CHECK unless
+ explicitly opted in with AllowInUserAgentShadowTreeScope.</pre></td><td>✅</td></tr><tr><td class="name">ForceDarkRespectsColorSchemeOnly</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ForcedColors</td><td><pre> TODO(crbug.com/1231644): This flag is being kept (even though the
  feature has shipped) until there are settings to allow users to
  customize the feature.</pre></td><td>✅</td></tr><tr><td class="name">ForceEagerMeasureMemory</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ForceReduceMotion</td><td><pre> <a href="https://github.com/flackr/reduce-motion/blob/main/explainer.md">https://github.com/flackr/reduce-motion/blob/main/explainer.md</a></pre></td><td>❌</td></tr><tr><td class="name">FormSubmissionSandboxCheckBeforeFormData</td><td><pre> Kill switch for early formdata/dialog blocking. crbug.com/574302196.</pre></td><td>✅</td></tr><tr><td class="name">ForwardReasonToFetchBodyAbort</td><td><pre> Flag for rolling out the standardized behavior where fetch calls are
  rejected with the reason provided to the abort controller, if one was
@@ -1512,7 +1519,9 @@
  once the control is no longer focused, matching editable controls.
  <a href="https://crbug.com/40768970">https://crbug.com/40768970</a></pre></td><td>✅</td></tr><tr><td class="name">HideVideoControlsWhenUnneeded</td><td><pre> Kill switch for setting <code>display: none</code> on the media controls
  container when it is not needed.
- Lands in M147 and can be removed in M149. <a href="https://crbug.com/40591804">https://crbug.com/40591804</a></pre></td><td>✅</td></tr><tr><td class="name">HighlightsFromPoint</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HiliteColorQueryCommandValue</td><td><pre> Kill switch for queryCommandValue(&quot;hiliteColor&quot;) returning the
+ Lands in M147 and can be removed in M149. <a href="https://crbug.com/40591804">https://crbug.com/40591804</a></pre></td><td>✅</td></tr><tr><td class="name">HighlightGlyphOverhang</td><td><pre> Kill switch for painting highlight part text unclipped, so glyph ink
+ that overflows its part boundary stays visible below adjacent
+ highlight backgrounds. <a href="https://crbug.com/465531995">https://crbug.com/465531995</a></pre></td><td>✅</td></tr><tr><td class="name">HighlightsFromPoint</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HiliteColorQueryCommandValue</td><td><pre> Kill switch for queryCommandValue(&quot;hiliteColor&quot;) returning the
  background color. Lands in M160 and can be removed in M162.</pre></td><td>✅</td></tr><tr><td class="name">HitTestBorderRadiusForStackingContext</td><td><pre> Fixed <a href="https://crbug.com/456164629">https://crbug.com/456164629</a>, so this will be shipped in M150
  and can be removed in M152.</pre></td><td>✅</td></tr><tr><td class="name">HitTestContainerTransformStateForPreserve3d</td><td><pre> Use container_transform_state instead of local_transform_state when
  computing z-depth for depth ordering in preserve-3d hit testing.
@@ -2110,7 +2119,10 @@
  like to enable this always but can&#039;t until more websites fix this bug.
  Chromium sets this conditionally (eg. based on the presence of a
  touchscreen) in ApplyWebPreferences. &quot;Touch events&quot; themselves are always
- enabled since they&#039;re a feature always supported by Chrome.</pre></td><td>✅</td></tr><tr><td class="name">TouchTextEditingRedesign</td><td><pre> Set to reflect the kTouchTextEditingRedesign feature.</pre></td><td>❌</td></tr><tr><td class="name">TrackAnimatedSources</td><td><pre> If enabled and opted-in per property, style tracks the animating
+ enabled since they&#039;re a feature always supported by Chrome.</pre></td><td>✅</td></tr><tr><td class="name">TouchResizerDragScopedToPointer</td><td><pre> Kill switch for <a href="https://crbug.com/593906043">https://crbug.com/593906043</a>. Scopes touch/stylus CSS
+ resizer drags to the initiating pointer, handles active drags before
+ hit-testing/discard, and clears resizer drag state on cancel,
+ interruption, or scrollable-area disposal.</pre></td><td>✅</td></tr><tr><td class="name">TouchTextEditingRedesign</td><td><pre> Set to reflect the kTouchTextEditingRedesign feature.</pre></td><td>❌</td></tr><tr><td class="name">TrackAnimatedSources</td><td><pre> If enabled and opted-in per property, style tracks the animating
  element(s) that each property&#039;s computed value is derived from.
  Used when deciding which animations can run on the compositor.</pre></td><td>❌</td></tr><tr><td class="name">TrackAnimatedSourcesForInheritedProperties</td><td><pre> Also tracks properties that inherit-by-default, such as <code>color</code>.
  On a separate flag to collect data on runtime performance impact.</pre></td><td>❌</td></tr><tr><td class="name">TransferableRTCDataChannel</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">TranslateService</td><td><pre> This is conditionally set if the platform supports translation.</pre></td><td>❌</td></tr><tr><td class="name">TranslationAPI</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">TranslationAPIForWorkers</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">TreatMhtmlInitialDocumentLoadsAsCrossDocument</td><td><pre> When enabled, treats the initial navigation to about:blank#fragment in
@@ -4030,6 +4042,7 @@
         "ip_handling_url": "",
         "local_ips_allowed_urls": "",
         "post_quantum_key_agreement": "",
+        "rtp_header_encryption_enabled": "",
         "text_log_collection_allowed": "",
         "udp_port_range": ""
     },
@@ -4074,7 +4087,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-        <strong>Updated</strong>: 2026-12-09. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
+        <strong>Updated</strong>: 2026-12-10. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
       </p>
     </div>
   </footer>
