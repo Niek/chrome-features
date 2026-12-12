@@ -405,11 +405,7 @@
  SiteInstance.</pre></td><td>✅</td></tr><tr><td class="name">DeferAudioFocusUntilAudible</td><td><pre> Defer requesting persistent audio focus until the WebContents is audible.
  The goal is to prevent silent playback from taking audio focus from
  background apps on android, where focus is typically exclusive.</pre></td><td>❌</td></tr><tr><td class="name">DeferRendererTasksAfterInput</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">DeferSessionStorageScavengingOnStartup</td><td><pre> Defer Session Storage scavenging to avoid LevelDB initialization blocking
- the critical path of startup.</pre></td><td>❌</td></tr><tr><td class="name">DeferSpeculativeRFHCreation</td><td><pre> Enables deferring the creation of the speculative RFH when the navigation
- starts. The creation of a speculative RFH consumes about 2ms and is blocking
- the network request. With this feature the creation will be deferred until
- the browser initializes the network request. The speculative RFH will be
- created while the network service is sending the request in parallel.</pre></td><td>❌</td></tr><tr><td class="name">DeferTreeBuilderFlush</td><td><pre> When enabled, HTMLTreeBuilder::Flush() will be throttled in kTextMode
+ the critical path of startup.</pre></td><td>❌</td></tr><tr><td class="name">DeferTreeBuilderFlush</td><td><pre> When enabled, HTMLTreeBuilder::Flush() will be throttled in kTextMode
  to reduce O(n^2) string copies.
  The first flush will always be allowed to complete immediately, then
  subsequent flushes will be throttled and will backoff exponentially up to a
@@ -1354,7 +1350,8 @@
   - <a href="https://github.com/whatwg/html/pull/10124">https://github.com/whatwg/html/pull/10124</a></pre></td><td>❌</td></tr><tr><td class="name">DialogNewFocusBehavior</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">DigitalCredentialsProtocolFilter</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">DigitalGoods</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">DigitalGoodsV2_1</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">DirectSockets</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">DirectSocketsInServiceWorkers</td><td><pre> Experimental support for the Direct Sockets API in Service Workers.
  <a href="https://github.com/WICG/direct-sockets">https://github.com/WICG/direct-sockets</a></pre></td><td>❌</td></tr><tr><td class="name">DirectSocketsInSharedWorkers</td><td><pre> Experimental support for the Direct Sockets API in Shared Workers.
  <a href="https://github.com/WICG/direct-sockets">https://github.com/WICG/direct-sockets</a></pre></td><td>❌</td></tr><tr><td class="name">DisableAnchorCenterOnAlignJustifyItems</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">DisableDifferentOriginSubframeDialogSuppression</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">DisableEllipsisWhenScrolled</td><td><pre> Switch from ellipsis to clip when a container is scrolled.
- This shipped in M146 and the flag can be removed in M148.</pre></td><td>❌</td></tr><tr><td class="name">DisallowSpecialSchemeOnNonSpecialUrl</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">DisconnectWebSocketOnBFCache</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">DispatchHiddenVisibilityTransitions</td><td><pre> <code>kHidden</code> and <code>kHiddenButPainting</code> visibility states are treated as
+ This shipped in M146 and the flag can be removed in M148.</pre></td><td>❌</td></tr><tr><td class="name">DisallowSpecialSchemeOnNonSpecialUrl</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">DisallowThrottlingDuringLifecycleScript</td><td><pre> Kill switch for disallowing render throttling while running script
+ callbacks inside LocalFrameView::UpdateLifecyclePhasesInternal().</pre></td><td>✅</td></tr><tr><td class="name">DisconnectWebSocketOnBFCache</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">DispatchHiddenVisibilityTransitions</td><td><pre> <code>kHidden</code> and <code>kHiddenButPainting</code> visibility states are treated as
  hidden in the sense of <code>document.visibilityState</code>.  However, they are
  handled differently internally.  For example, video playback should
  continue in <code>kHiddenButPainting</code>, such as when the page is being
@@ -1515,7 +1512,9 @@
  once the control is no longer focused, matching editable controls.
  <a href="https://crbug.com/40768970">https://crbug.com/40768970</a></pre></td><td>✅</td></tr><tr><td class="name">HideVideoControlsWhenUnneeded</td><td><pre> Kill switch for setting <code>display: none</code> on the media controls
  container when it is not needed.
- Lands in M147 and can be removed in M149. <a href="https://crbug.com/40591804">https://crbug.com/40591804</a></pre></td><td>✅</td></tr><tr><td class="name">HighlightsFromPoint</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HiliteColorQueryCommandValue</td><td><pre> Kill switch for queryCommandValue(&quot;hiliteColor&quot;) returning the
+ Lands in M147 and can be removed in M149. <a href="https://crbug.com/40591804">https://crbug.com/40591804</a></pre></td><td>✅</td></tr><tr><td class="name">HighlightGlyphOverhang</td><td><pre> Kill switch for painting highlight part text unclipped, so glyph ink
+ that overflows its part boundary stays visible below adjacent
+ highlight backgrounds. <a href="https://crbug.com/465531995">https://crbug.com/465531995</a></pre></td><td>✅</td></tr><tr><td class="name">HighlightsFromPoint</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HiliteColorQueryCommandValue</td><td><pre> Kill switch for queryCommandValue(&quot;hiliteColor&quot;) returning the
  background color. Lands in M160 and can be removed in M162.</pre></td><td>✅</td></tr><tr><td class="name">HitTestBorderRadiusForStackingContext</td><td><pre> Fixed <a href="https://crbug.com/456164629">https://crbug.com/456164629</a>, so this will be shipped in M150
  and can be removed in M152.</pre></td><td>✅</td></tr><tr><td class="name">HitTestContainerTransformStateForPreserve3d</td><td><pre> Use container_transform_state instead of local_transform_state when
  computing z-depth for depth ordering in preserve-3d hit testing.
@@ -1828,7 +1827,9 @@
  See <a href="https://crbug.com/41340914">https://crbug.com/41340914</a></pre></td><td>✅</td></tr><tr><td class="name">PrivateNetworkAccessNullIpAddress</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PrivateStateTokens</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PrivateStateTokensAlwaysAllowIssuance</td><td><pre> Always allow trust token issuance (so long as the base::Feature
  is enabled). Used for testing; circumvents a runtime check that,
  if this RuntimeEnabledFeature is not present, guarantees the origin
- trial is enabled.</pre></td><td>❌</td></tr><tr><td class="name">ProfilerAPI</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ProfilerAPIForDedicatedWorker</td><td><pre> When enabled, dedicated workers can use profiler API</pre></td><td>❌</td></tr><tr><td class="name">ProgressEventInServiceWorker</td><td><pre> Expose <code>ProgressEvent</code> in service workers.
+ trial is enabled.</pre></td><td>❌</td></tr><tr><td class="name">ProcessingInstructionXmlValidation</td><td><pre> Validates ProcessingInstruction attribute names/values and
+ Document.createProcessingInstruction() targets against XML 1.0 Fifth
+ Edition Name and Char productions.</pre></td><td>❌</td></tr><tr><td class="name">ProfilerAPI</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ProfilerAPIForDedicatedWorker</td><td><pre> When enabled, dedicated workers can use profiler API</pre></td><td>❌</td></tr><tr><td class="name">ProgressEventInServiceWorker</td><td><pre> Expose <code>ProgressEvent</code> in service workers.
  <a href="https://xhr.spec.whatwg.org/#interface-progressevent">https://xhr.spec.whatwg.org/#interface-progressevent</a>
  <a href="https://crbug.com/332663431">https://crbug.com/332663431</a></pre></td><td>✅</td></tr><tr><td class="name">PropagateOverscrollBehaviorFromRoot</td><td><pre> Propagate overscroll-behavior from the root element rather than the
  body element. crbug.com/41453796</pre></td><td>✅</td></tr><tr><td class="name">PseudoElementsFocusable</td><td><pre> Allowing pseudo-elements to have focus.</pre></td><td>✅</td></tr><tr><td class="name">PseudoElementsHitTestable</td><td><pre> Support hit-testing for ::after, ::before, ::marker
@@ -1838,7 +1839,10 @@
  O(n) Node::NodeIndex()/NodeTraversal::ChildAt walks so that selectNode()
  is O(1) instead of O(n). See crbug.com/515812864.</pre></td><td>✅</td></tr><tr><td class="name">RangeGroup</td><td><pre> Enables the &lt;rangegroup&gt; element, which combines descendant range
  inputs on a shared track while preserving each input&#039;s semantics.
- <a href="https://open-ui.org/components/enhanced-range-input.explainer/">https://open-ui.org/components/enhanced-range-input.explainer/</a></pre></td><td>❌</td></tr><tr><td class="name">RasterInducingScroll</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RateLimitPointerLockRequests</td><td><pre> Used as a kill switch in case the rate limiting causes issues.</pre></td><td>✅</td></tr><tr><td class="name">ReadableStreamBYOBReaderReadMinOption</td><td><pre> Enables support for a &#039;min&#039; option in ReadableStream BYOBReader.read(),
+ <a href="https://open-ui.org/components/enhanced-range-input.explainer/">https://open-ui.org/components/enhanced-range-input.explainer/</a></pre></td><td>❌</td></tr><tr><td class="name">RangeInputReversedRangeOverflow</td><td><pre> Kill switch for <a href="https://crbug.com/593030563">https://crbug.com/593030563</a>. When max &lt; min on an
+ &lt;input type=range&gt;, keep the parsed maximum so the control suffers
+ from an overflow per
+ <a href="https://html.spec.whatwg.org/C/#range-state-(type=range">https://html.spec.whatwg.org/C/#range-state-(type=range</a>).</pre></td><td>✅</td></tr><tr><td class="name">RasterInducingScroll</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RateLimitPointerLockRequests</td><td><pre> Used as a kill switch in case the rate limiting causes issues.</pre></td><td>✅</td></tr><tr><td class="name">ReadableStreamBYOBReaderReadMinOption</td><td><pre> Enables support for a &#039;min&#039; option in ReadableStream BYOBReader.read(),
  allowing callers to specify the minimum number of bytes to be read into
  the buffer before resolving the read request.
  <a href="https://chromestatus.com/feature/6396991665602560">https://chromestatus.com/feature/6396991665602560</a></pre></td><td>✅</td></tr><tr><td class="name">ReadBackDisallowedMitigation</td><td><pre> Defense-in-depth mitigation that strips read-back disallowed (e.g.,
@@ -1863,9 +1867,14 @@
  <a href="https://github.com/WICG/display-locking/blob/main/explainers/update-rendering.md">https://github.com/WICG/display-locking/blob/main/explainers/update-rendering.md</a></pre></td><td>❌</td></tr><tr><td class="name">ReplaceChildrenWithFragmentFastPath</td><td><pre> When enabled, avoids calling RemoveChildren() in
  ReplaceChildrenWithFragment() if the container is already empty.</pre></td><td>✅</td></tr><tr><td class="name">ReplaceCompositionActualInsertedLength</td><td><pre> <a href="https://crbug.com/567626030">https://crbug.com/567626030</a></pre></td><td>❌</td></tr><tr><td class="name">ReplacedNormalFlowStackingInlinePaint</td><td><pre> Kill switch for painting non-SVG replaced normal-flow stacking
  contexts inline with their siblings.
- This was set to experimental due to crbug.com/532229489.</pre></td><td>❌</td></tr><tr><td class="name">ReportFirstFrameTimeAsRenderTime</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ReportLayoutShiftRectsInCssPixels</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RequestIsReloadNavigation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ResizeObserverUnroundedZoomAdjustedSizes</td><td><pre> Kill switch for <a href="https://crbug.com/575023846">https://crbug.com/575023846</a>. Divides ResizeObserver&#039;s
+ This was set to experimental due to crbug.com/532229489.</pre></td><td>❌</td></tr><tr><td class="name">ReportFirstFrameTimeAsRenderTime</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ReportLayoutShiftRectsInCssPixels</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RequestIsReloadNavigation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RequireTrustedClickForDoubleClick</td><td><pre> Killswitch for skipping synthesized dblclick when the click event
+ became untrusted during dispatch (e.g., via initUIEvent/initMouseEvent).
+ crbug.com/596018532</pre></td><td>✅</td></tr><tr><td class="name">ResizeObserverUnroundedZoomAdjustedSizes</td><td><pre> Kill switch for <a href="https://crbug.com/575023846">https://crbug.com/575023846</a>. Divides ResizeObserver&#039;s
  CSS-pixel sizes by the zoom in float instead of truncating the result
- to LayoutUnit (1/64px) precision.</pre></td><td>✅</td></tr><tr><td class="name">ResourceTimingInitiator</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ResourceTimingUseCORSForBodySizes</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RespectOverscrollBehaviorForScrollBubbling</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ResponsiveIframesAsyncResize</td><td><pre> Kill switch for <a href="https://crbug.com/579210216">https://crbug.com/579210216</a>.</pre></td><td>✅</td></tr><tr><td class="name">ResponsiveIframesShrink</td><td><pre> Kill switch for <a href="https://crbug.com/570579609">https://crbug.com/570579609</a>.</pre></td><td>✅</td></tr><tr><td class="name">ResponsiveIframesSingleAxisIcb</td><td><pre> Kill switch for <a href="https://crbug.com/565383556">https://crbug.com/565383556</a>.</pre></td><td>✅</td></tr><tr><td class="name">ResponsiveIframesUnscaledNaturalSize</td><td><pre> Kill switch for <a href="https://crbug.com/591900016">https://crbug.com/591900016</a>.</pre></td><td>✅</td></tr><tr><td class="name">RestrictGamepadAccess</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RestrictOwnAudio</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RetargetEventsInPointerEventLists</td><td><pre> Retarget coalesced and predicted events in PointerEvent across shadow
+ to LayoutUnit (1/64px) precision.</pre></td><td>✅</td></tr><tr><td class="name">ResourceTimingInitiator</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ResourceTimingUseCORSForBodySizes</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RespectOverscrollBehaviorForScrollBubbling</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ResponsiveIframesAsyncResize</td><td><pre> Kill switch for <a href="https://crbug.com/579210216">https://crbug.com/579210216</a>.</pre></td><td>✅</td></tr><tr><td class="name">ResponsiveIframesShrink</td><td><pre> Kill switch for <a href="https://crbug.com/570579609">https://crbug.com/570579609</a>.</pre></td><td>✅</td></tr><tr><td class="name">ResponsiveIframesSingleAxisIcb</td><td><pre> Kill switch for <a href="https://crbug.com/565383556">https://crbug.com/565383556</a>.</pre></td><td>✅</td></tr><tr><td class="name">ResponsiveIframesUnscaledNaturalSize</td><td><pre> Kill switch for <a href="https://crbug.com/591900016">https://crbug.com/591900016</a>.</pre></td><td>✅</td></tr><tr><td class="name">RestrictGamepadAccess</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RestrictOwnAudio</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RetargetBoundaryEventTargets</td><td><pre> Retarget boundary event targets/relatedTargets removed from shadow
+ trees or moved across documents, including subframe removals tracked
+ by LocalFrameRoot.
+ crbug.com/593423268</pre></td><td>✅</td></tr><tr><td class="name">RetargetEventsInPointerEventLists</td><td><pre> Retarget coalesced and predicted events in PointerEvent across shadow
  boundaries.
  crbug.com/515272369</pre></td><td>✅</td></tr><tr><td class="name">RetargetTouchEventLists</td><td><pre> Prevent TouchEvent touch lists from leaking shadow DOM nodes after
  DOM mutations or post-dispatch.
@@ -4089,7 +4098,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-        <strong>Updated</strong>: 2026-12-11. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
+        <strong>Updated</strong>: 2026-12-12. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
       </p>
     </div>
   </footer>
