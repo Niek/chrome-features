@@ -425,8 +425,9 @@
  <a href="https://github.com/WICG/digital-goods/">https://github.com/WICG/digital-goods/</a></pre></td><td>❌</td></tr><tr><td class="name">DIPS</td><td><pre> Enables the BTM (Bounce Tracking Mitigation) feature.
  On by default to allow for collecting metrics. All potentially dangerous
  behavior (database persistence, storage deletion) will be gated by params.</pre></td><td>✅</td></tr><tr><td class="name">DIPSTtl</td><td><pre> Flag used to control the TTL for user interactions (separately from the
- |kBtm| feature flag).</pre></td><td>✅</td></tr><tr><td class="name">DisableArrayBufferSizeLimitsForTesting</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">DisablePartialStorageCleanupForGPUDiskCache</td><td><pre> When this feature is enabled, partial storage cleanup will be
- disabled for the GPU disk cache. (Performance improvement)</pre></td><td>❌</td></tr><tr><td class="name">DisableProcessReuse</td><td><pre> When enabled, OOPIFs will not try to reuse compatible processes from
+ |kBtm| feature flag).</pre></td><td>✅</td></tr><tr><td class="name">DisableArrayBufferSizeLimitsForTesting</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">DisablePartialStorageCleanupForGPUDiskCache</td><td><pre> When this feature is enabled, deletions that are scoped to particular origins
+ (e.g. from Clear-Site-Data) don&#039;t clear the GPU shader disk caches, which
+ can&#039;t be filtered by origin. (Performance improvement)</pre></td><td>❌</td></tr><tr><td class="name">DisableProcessReuse</td><td><pre> When enabled, OOPIFs will not try to reuse compatible processes from
  unrelated tabs.</pre></td><td>❌</td></tr><tr><td class="name">DisallowMixedOpaqueMediaResponses</td><td><pre> Killswitch for disallowing mixing opaque and non-opaque responses and
  skipping Service Workers after network redirects in
  ResourceMultiBufferDataProvider (crbug.com/572363265).
@@ -4098,7 +4099,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-        <strong>Updated</strong>: 2026-12-12. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
+        <strong>Updated</strong>: 2026-12-13. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
       </p>
     </div>
   </footer>
