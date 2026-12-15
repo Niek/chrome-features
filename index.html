@@ -37,13 +37,13 @@
  generation is unaffected.</pre></td><td>✅</td></tr><tr><td class="name">AllowDatapipeDrainedAsBytesConsumerInBFCache</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AllowURNsInIframes</td><td><pre> Enables URN URLs like those produced by Protected Audience auctions to be
  displayed by iframes (instead of requiring fenced frames).</pre></td><td>✅</td></tr><tr><td class="name">AndroidCaptureKeyEvents</td><td><pre> Capture Android key event objects to send them to the web contents when the
  IME sends composition texts.</pre></td><td>✅</td></tr><tr><td class="name">AndroidDevToolsFrontend</td><td><pre> DevTools frontend for Android.</pre></td><td>❌</td></tr><tr><td class="name">AndroidEnableBackgroundMediaLargeFormFactors</td><td><pre> Enables media to continue playing in the background.</pre></td><td>✅</td></tr><tr><td class="name">AndroidFallbackToNextSlot</td><td><pre> Fallback to next named service slot if launching a privileged service process
- hangs. In practice, this means if GPU launch hanges, then retry it once.</pre></td><td>✅</td></tr><tr><td class="name">AndroidFeedsVisibilitySyncByFormFactor</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AndroidForceTextInputStateUpdateUponFocus</td><td><pre> Forces an active text input state update calculation and push from the
+ hangs. In practice, this means if GPU launch hanges, then retry it once.</pre></td><td>✅</td></tr><tr><td class="name">AndroidFeedsVisibilitySyncByFormFactor</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AndroidForceTextInputStateUpdateUponFocus</td><td><pre> Forces an active text input state update calculation and push from the
  renderer process to browser whenever an editable view container gains focus.</pre></td><td>✅</td></tr><tr><td class="name">AndroidForceTextInputStateUpdateUponWindowFocus</td><td><pre> Posts showIme() on window focus gain when a hardware keyboard is attached to
  restore InsetsController IME visibility (for Gboard accessory UI such as
  Quick Insert / dictation), while preserving editable state across window
  focus loss.</pre></td><td>✅</td></tr><tr><td class="name">AndroidMediaInsertion</td><td><pre> Enables IMEs to insert media content such as images, gifs and stickers.</pre></td><td>❌</td></tr><tr><td class="name">AndroidNavigationBlurTransitionAnimation</td><td><pre> Enables a blur animation of the current page when navigating away from it.</pre></td><td>❌</td></tr><tr><td class="name">AndroidOpenIncognitoAsWindow</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AndroidPkAutocorrectUnderline</td><td><pre> Enables the physical keyboard autocorrect underline feature.</pre></td><td>❌</td></tr><tr><td class="name">AndroidPkAutocorrectUnderlineV2</td><td><pre> Enables the physical keyboard autocorrect underline feature V2.</pre></td><td>❌</td></tr><tr><td class="name">AndroidRemoveSetLocalFocusWorkaroundOnBaklava</td><td><pre> Removes the setLocalFocus workaround and delay for multi-display setups on
  Baklava and above.</pre></td><td>✅</td></tr><tr><td class="name">AndroidReplayDelKeyEvent</td><td><pre> Replay captured KEYCODE_DEL key down events when the IME deletes surrounding
- text.</pre></td><td>✅</td></tr><tr><td class="name">AndroidWarmUpSpareRendererWithTimeout</td><td><pre> Warm up a spare renderer after each navigation on Android.</pre></td><td>❌</td></tr><tr><td class="name">ApproximateGeolocationPermission</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ArtificialUIDelay</td><td><pre> Used to add an artificial delay for UI rendering during testing and
+ text.</pre></td><td>✅</td></tr><tr><td class="name">ApproximateGeolocationPermission</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ArtificialUIDelay</td><td><pre> Used to add an artificial delay for UI rendering during testing and
  debugging.</pre></td><td>❌</td></tr><tr><td class="name">AsyncDetachInputDelegateOnDelayedRelease</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AttachUnownedInnerWebContents</td><td><pre> Whether to allow attaching an inner WebContents not owned by the outer
  WebContents. This is for prototyping purposes and should not be enabled in
  production.</pre></td><td>❌</td></tr><tr><td class="name">AudioFocusDuckFlash</td><td><pre> Enables flash to be ducked by audio focus. This is enabled on Chrome OS which
@@ -107,7 +107,7 @@
  in Chrome sync happens unconditionally even if the feature is off.</pre></td><td>❌</td></tr><tr><td class="name">AutofillAiWalletShopping</td><td><pre> When enabled, orders and shipments from Google Wallet become available in
  Autofill for filling as read-only AutofillAi entities.
  TODO(crbug.com/542022094): Clean up when launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillAllowFillingModifiedInitialValues</td><td><pre> When enabled, autofill will fill not skip filling fields that had an initial
- value which was modified.</pre></td><td>✅</td></tr><tr><td class="name">AutofillAmbientAutofillSpiiCache</td><td><pre> Controls whether the spii cache is enabled for Ambient Autofill.</pre></td><td>❌</td></tr><tr><td class="name">AutofillAndroidDesktopKeyboardAccessoryRevamp</td><td><pre> If enabled, on Android desktop, the Autofill keyboard accessory will have a
+ value which was modified.</pre></td><td>✅</td></tr><tr><td class="name">AutofillAndroidDesktopKeyboardAccessoryRevamp</td><td><pre> If enabled, on Android desktop, the Autofill keyboard accessory will have a
  new behavior and design.
  TODO(crbug.com/438125774): Remove when launched.</pre></td><td>✅</td></tr><tr><td class="name">AutofillAndroidDesktopSuppressAccessoryOnEmpty</td><td><pre> If enabled, on Android desktop, Autofill keyboard accessory will be
  suppressed when there are no autofill suggestions.</pre></td><td>✅</td></tr><tr><td class="name">AutofillAndroidDisableSuggestionsOnJSFocus</td><td><pre> Controls whether user tap on an element is needed to show autofill
@@ -123,11 +123,7 @@
  focused field. It works only for large form factor devices like tablets or
  desktops.
  TODO(crbug.com/438125774): Remove when launched.</pre></td><td>✅</td></tr><tr><td class="name">AutofillAndroidUseGlobalIdForFormComparison</td><td><pre> If enabled, on Android, form comparisons are done by comparing
- <code>FormGlobalId</code>s instead of checking form similarity via <code>SimilarFormAs()</code>.</pre></td><td>❌</td></tr><tr><td class="name">AutofillAtMemory</td><td><pre> Feature flag for kAutofillAtMemory.</pre></td><td>❌</td></tr><tr><td class="name">AutofillAtMemoryPreviouslyFilled</td><td><pre> Controls whether the previously filled suggestions from AtMemory are shown.
- Takes no effect when <code>kAutofillAtMemorySearchStatefulness</code> is disabled.</pre></td><td>✅</td></tr><tr><td class="name">AutofillAtMemorySearchStatefulness</td><td><pre> When enabled, preserves the active AtMemory search query and fetched
- suggestions when the popup is dismissed, restoring them if the user reopens
- suggestions on the same field. State is reset once a suggestion is accepted
- or a different field is focused.</pre></td><td>❌</td></tr><tr><td class="name">AutofillBetterLocalHeuristicPlaceholderSupport</td><td><pre> When enabled, the placeholder is not considered a label fallback on the
+ <code>FormGlobalId</code>s instead of checking form similarity via <code>SimilarFormAs()</code>.</pre></td><td>❌</td></tr><tr><td class="name">AutofillBetterLocalHeuristicPlaceholderSupport</td><td><pre> When enabled, the placeholder is not considered a label fallback on the
  renderer side anymore. Instead, local heuristic will match regexes against
  either the label or the placeholder, depending on how high quality the label
  is. If no matche is found, local heuristics fall back to the other value.
@@ -170,9 +166,13 @@
  numbers instead of aborting the import.
  TODO(crbug.com/40742746) Remove once launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableKeyboardAccessoryOnSearchFields</td><td><pre> When enabled, the Keyboard Accessory on Android will be shown for search
  fields if any filling sources (e.g. fallback sheets or autofill) are
- available.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableOneTimeCodeHeuristics</td><td><pre> When enabled, Autofill will use heuristics to identify OTP fields.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableSkippingUnrecognizedAttribute</td><td><pre> Kill switch: If enabled, <code>AutofillField</code> may not suppress suggestions on
- field that has autocomplete=unrecognized attribute.</pre></td><td>✅</td></tr><tr><td class="name">AutofillEnableWalletDisclosureNoticePublicPass</td><td><pre> When enabled, shows the Wallet Disclosure Notice after submitting a form with
- a public pass.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableWalletReminderNoticePublicPass</td><td><pre> When enabled, shows the Wallet Reminder Notice after submitting a form with a
+ available.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableOneTimeCodeHeuristics</td><td><pre> When enabled, Autofill will use heuristics to identify OTP fields.</pre></td><td>❌</td></tr><tr><td class="name">AutofillEnableSingleFieldExtractionOnInadmissibleUrls</td><td><pre> Kill switch: When enabled, <code>FindFormAndFieldForFormControlElement()</code> falls
+ back to extracting the single form control element even on inadmissible URLs
+ (e.g., <code>file:</code> or <code>chrome:</code> URLs), giving Autocomplete and other handlers,
+ including the Autofill Provider on WebView, a chance to handle it.
+ TODO(crbug.com/574335794): Find a way of disabling Autofill on <code>file:</code> URLs
+ without disabling datalist.</pre></td><td>✅</td></tr><tr><td class="name">AutofillEnableWalletDisclosureNoticePublicPass</td><td><pre> When enabled, shows the Wallet Disclosure Notice after submitting a form with
+ a public pass.</pre></td><td>✅</td></tr><tr><td class="name">AutofillEnableWalletReminderNoticePublicPass</td><td><pre> When enabled, shows the Wallet Reminder Notice after submitting a form with a
  non-private (public) pass.</pre></td><td>❌</td></tr><tr><td class="name">AutofillExtendZipCodeValidation</td><td><pre> Enables extended zip code validation.
  TODO(crbug.com/434140055): Clean up when launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillExtractOnlyNonAdFrames</td><td><pre> If enabled, only non-ad frames are extracted.
  Otherwise, non-ad frames as well as <em>visible</em> ad frames are extracted.
@@ -219,9 +219,7 @@
  will take care of this logic.</pre></td><td>❌</td></tr><tr><td class="name">AutofillNewSuggestionGeneration</td><td><pre> If enabled, the new suggestion generation logic is used.
  TODO(crbug.com/409962888): Remove once launched.</pre></td><td>✅</td></tr><tr><td class="name">AutofillOnlyConsiderSingleFieldFormsAsSearchForms</td><td><pre> When enabled, only single-field forms can be considered search forms (in
  addition to matching <code>kUrlSearchActionRe</code> on the form&#039;s action URL).
- TODO(crbug.com/566051797): Clean up when launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillOptimizeIsNormalizedNameVariantOf</td><td><pre> When enabled, <code>IsNormalizedNameVariantOf()</code> uses a linear-time greedy
- algorithm instead of an exponential one that generates all name variants.
- TODO(crbug.com/479905438) Remove once launched.</pre></td><td>✅</td></tr><tr><td class="name">AutofillOptimizeSuggestionGeneration</td><td><pre> When enabled, launches asynchronous suggestion generators first and uses
+ TODO(crbug.com/566051797): Clean up when launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillOptimizeSuggestionGeneration</td><td><pre> When enabled, launches asynchronous suggestion generators first and uses
  <code>SuggestionBarrierCallback</code> to eagerly cancel lower-priority non-mergeable
  generators once a higher-priority source returns suggestions.
  TODO(crbug.com/409962888): Remove once launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillOtpCoordinator</td><td><pre> When enabled, uses the tab-scoped <code>OtpCoordinator</code> and per-frame
@@ -268,7 +266,11 @@
  (<code>AutofillManager::Observer::OnFillOrPreviewForm()</code>) one task later, e.g.,
  after the suggestions were hidden.
  TODO(crbug.com/582269824): Remove when the asynchronous bookkeeping has
- launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillQueryPerIframeStructuralSignatures</td><td><pre> Controls whether iframe subqueries use their host form&#039;s structural
+ launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillPrioritizePaymentsSaveOverAutofillAi</td><td><pre> When enabled, Payments save prompts (credit card, CVC, VCN enrollment,
+ cardholder name update, IBAN, and mandatory reauth) are prioritized over
+ Autofill AI save/update/migrate prompts, while Autofill AI remains
+ prioritized over Address save prompts.
+ TODO(crbug.com/592164165): Remove when launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillQueryPerIframeStructuralSignatures</td><td><pre> Controls whether iframe subqueries use their host form&#039;s structural
  signature and omit main-form-only metadata.</pre></td><td>❌</td></tr><tr><td class="name">AutofillRecordAutocompleteTableStats</td><td><pre> When enabled, records Autocomplete table-level diagnostics and saturation
  metrics on profile startup.
  TODO(crbug.com/562921257): Remove this feature flag and the associated
@@ -326,9 +328,9 @@
  picture-in-picture when a webpage is occluded by another window.</pre></td><td>❌</td></tr><tr><td class="name">AutoPictureInPicturePageInfoDetails</td><td><pre> Enables showing auto picture-in-picture permission details in page info.</pre></td><td>✅</td></tr><tr><td class="name">AutoPictureInPictureSurveys</td><td><pre> Enables Happiness Tracking Surveys for Auto Picture-in-Picture.</pre></td><td>❌</td></tr><tr><td class="name">AutoplayDisableSettings</td><td><pre> Whether we should show a setting to disable autoplay policy.</pre></td><td>❌</td></tr><tr><td class="name">AutoplayPoliciesAndroid</td><td><pre> Enables the Enterprise Autoplay policies (AutoplayAllowed and
  AutoplayAllowlist) on Android.</pre></td><td>✅</td></tr><tr><td class="name">AutoSpeculationRules</td><td><pre> <a href="https://crbug.com/1472970">https://crbug.com/1472970</a></pre></td><td>❌</td></tr><tr><td class="name">AutoupgradeMixedContent</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AVDColorSpaceChanges</td><td><pre> Whether we should allow color space changes to flush AcceleratedVideoDecoder.</pre></td><td>✅</td></tr><tr><td class="name">AvoidTrustedParamsCopies</td><td><pre> Avoids copying ResourceRequest::TrustedParams when possible.</pre></td><td>✅</td></tr><tr><td class="name">BackForwardCache</td><td><pre> Enable using the BackForwardCache.</pre></td><td>✅</td></tr><tr><td class="name">BackForwardCacheCCNSAllowlist</td><td><pre> When enabled, JavaScript network requests with &quot;Cache-Control: no-store&quot;
  headers from domains specified in <code>kBackForwardCacheCCNSAllowedDomains</code> will
- not disable Back/Forward cache.</pre></td><td>❌</td></tr><tr><td class="name">BackForwardCacheCCNSExemptEmptyOpaqueFetch</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BackForwardCacheCCNSIgnoreUnchangedCookies</td><td><pre> WHen this flag is enabled, the cookies modification without cookie value
+ not disable Back/Forward cache.</pre></td><td>❌</td></tr><tr><td class="name">BackForwardCacheCCNSExemptEmptyOpaqueFetch</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BackForwardCacheCCNSIgnoreUnchangedCookies</td><td><pre> When this flag is enabled, the cookies modification without cookie value
  change will not cause eviction of the back/forward cache entries with
- Cache-control: no-store header.</pre></td><td>❌</td></tr><tr><td class="name">BackForwardCacheDWCOnJavaScriptExecution</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BackForwardCacheEntryTimeout</td><td><pre> Set a time limit for the page to enter the cache. Disabling this prevents
+ Cache-control: no-store header.</pre></td><td>✅</td></tr><tr><td class="name">BackForwardCacheDWCOnJavaScriptExecution</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BackForwardCacheEntryTimeout</td><td><pre> Set a time limit for the page to enter the cache. Disabling this prevents
  flakes during testing.</pre></td><td>✅</td></tr><tr><td class="name">BackForwardCacheMemoryControls</td><td><pre> BackForwardCacheMemoryControls is enabled only on Android to disable
  BackForwardCache for lower memory devices due to memory limitations.</pre></td><td>❌</td></tr><tr><td class="name">BackForwardCachePauseMicrotasks</td><td><pre> This is a kill switch for pausing microtask while the page is in the BFCache.
  Remove by m155 if things go well.</pre></td><td>✅</td></tr><tr><td class="name">BackgroundFetch</td><td><pre> Kill switch for Background Fetch.</pre></td><td>✅</td></tr><tr><td class="name">BackgroundFetchLocalNetworkAccess</td><td><pre> Enables Local Network Access checks for Background Fetch.</pre></td><td>✅</td></tr><tr><td class="name">BackgroundResourceFetch</td><td><pre> Enable background resource fetch in Blink. See <a href="https://crbug.com/1379780">https://crbug.com/1379780</a> for
@@ -420,7 +422,7 @@
  (<a href="https://github.com/w3c/webappsec-dbsc/blob/main/README.md">https://github.com/w3c/webappsec-dbsc/blob/main/README.md</a>) is
  terminated, evict pages with cache-control:no-store from the
  BFCache. Note that if <code>kCacheControlNoStoreEnterBackForwardCache</code> is
- disabled, no such pages will be in the cache.</pre></td><td>❌</td></tr><tr><td class="name">DevToolsAdsPanel</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">DevToolsAllowInterestForcing</td><td><pre> Whether force-showing interest is enabled.</pre></td><td>✅</td></tr><tr><td class="name">DevToolsImprovedNetworkError</td><td><pre> Improves the signal-to-noise ratio of network error related messages in the
+ disabled, no such pages will be in the cache.</pre></td><td>❌</td></tr><tr><td class="name">DevToolsAdsPanel</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">DevToolsAllowInterestForcing</td><td><pre> Whether force-showing interest is enabled.</pre></td><td>✅</td></tr><tr><td class="name">DevToolsBrowserAuthoritativePageEvents</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">DevToolsImprovedNetworkError</td><td><pre> Improves the signal-to-noise ratio of network error related messages in the
  DevTools Console.
  See <a href="http://crbug.com/124534">http://crbug.com/124534</a>.</pre></td><td>❌</td></tr><tr><td class="name">DigitalGoodsApi</td><td><pre> Controls whether the Digital Goods API is enabled.
  <a href="https://github.com/WICG/digital-goods/">https://github.com/WICG/digital-goods/</a></pre></td><td>❌</td></tr><tr><td class="name">DIPS</td><td><pre> Enables the BTM (Bounce Tracking Mitigation) feature.
@@ -523,7 +525,11 @@
  TODO(crbug.com/420406085): Remove after January 2028.
  Keep this flag around at least until that date.</pre></td><td>✅</td></tr><tr><td class="name">GlicActorAutofill</td><td><pre> The feature will be tested and rolled out independently on iOS.</pre></td><td>❌</td></tr><tr><td class="name">GlobalMediaControlsAutoDismiss</td><td><pre> Auto-dismiss global media controls.</pre></td><td>✅</td></tr><tr><td class="name">GlobalMediaControlsSaveVideoFrame</td><td><pre> Enables the &quot;Save Video Frame&quot; button in Global Media Controls.</pre></td><td>✅</td></tr><tr><td class="name">GlobalMediaControlsSeamlessTransfer</td><td><pre> Enable selection of audio output device in Global Media Controls.</pre></td><td>❌</td></tr><tr><td class="name">GlobalPrivacyControlAlwaysSample</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">GlobalVaapiLock</td><td><pre> Enable global VA-API lock. Disable this to use lock-free VA-API function
  calls for thread safe backends.</pre></td><td>❌</td></tr><tr><td class="name">GMSCoreEmoji</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">GMSCoreEmojiCompatNone</td><td><pre> Appends &quot;&amp;compat=none&quot; to the GMS Core &quot;Noto Color Emoji Compat&quot; font query
- so GMS Core can serve the plain 3D system emoji font when available.</pre></td><td>✅</td></tr><tr><td class="name">GuestViewMPArch</td><td><pre> Whether GuestViews (see components/guest_view/README.md) are implemented
+ so GMS Core can serve the plain 3D system emoji font when available.</pre></td><td>✅</td></tr><tr><td class="name">GpuApiPermission</td><td><pre> Enables a site permission that gates web APIs that run code on the GPU
+ (WebGL, WebGPU and WebNN). The params control which APIs are covered.
+ This lives here rather than in gpu/config/ because the browser decides when
+ the permission applies and tells the GPU process, and
+ components/permissions needs to read it.</pre></td><td>❌</td></tr><tr><td class="name">GuestViewMPArch</td><td><pre> Whether GuestViews (see components/guest_view/README.md) are implemented
  using MPArch inner pages. See <a href="https://crbug.com/40202416">https://crbug.com/40202416</a></pre></td><td>❌</td></tr><tr><td class="name">H264IDRKeyframeRequiresParameterSets</td><td><pre> When enabled, H.264 keyframe detection becomes stricter for samples whose avc
  config does not provide SPS/PPS. In that case, an IDR alone is not
  sufficient, SPS+PPS must appear in-band to mark it as a keyframe.</pre></td><td>❌</td></tr><tr><td class="name">H264SkipUnspecifiedNalus</td><td><pre> Skips H.264 NAL units with the unspecified nal_unit_type 31 during Annex B
@@ -548,7 +554,9 @@
  a time period. It also adds noise to the thresholds used. This is separate
  from the intervention feature so it does not interfere with field trial
  activation, as this blocklist is created for every user, and noise is decided
- prior to seeing a heavy ad.</pre></td><td>✅</td></tr><tr><td class="name">HTMLTokenizerSimdScan</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HttpDiskCachePrewarming</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IDBDatabaseExternalMemoryAccounting</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IdbSqliteBackingStore</td><td><pre> This flag unconditionally enables the SQLite backing store. Used for
+ prior to seeing a heavy ad.</pre></td><td>✅</td></tr><tr><td class="name">HTMLTokenizerSimdScan</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HttpDiskCachePrewarming</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IamfWebAudioStreamLayout</td><td><pre> Killswitch for rendering IAMF to the stream&#039;s channel layout when the sink
+ prefers the stream layout (e.g. WebAudio MediaElementAudioSourceNode).
+ Owner: lowkey@chromium.org. Expiry: M164.</pre></td><td>✅</td></tr><tr><td class="name">IDBDatabaseExternalMemoryAccounting</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IdbSqliteBackingStore</td><td><pre> This flag unconditionally enables the SQLite backing store. Used for
  about:flags.</pre></td><td>❌</td></tr><tr><td class="name">IdbSqliteOnDiskRollout</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IgnoreDuplicateNavs</td><td><pre> Controls whether we ignore duplicate navigations or not, in favor of
  preserving the already ongoing navigation.</pre></td><td>✅</td></tr><tr><td class="name">ImageReplacement</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IndexedDBCompressValuesWithSnappy</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">IndexedDBConnectionDeduplication</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">InitialWebUI</td><td><pre> Enables rendering the top chrome in WebUI. This is a central flag to enable
  the WebUI implementation of top chrome. Individual features will be
@@ -671,7 +679,16 @@
  metrics. Metrics will not be recorded if either this or kNavigationPredictor
  is disabled.</pre></td><td>❌</td></tr><tr><td class="name">NetworkQualityEstimatorWebHoldback</td><td><pre> Puts network quality estimate related Web APIs in the holdback mode. When the
  holdback is enabled the related Web APIs return network quality estimate
- set by the experiment (regardless of the actual quality).</pre></td><td>❌</td></tr><tr><td class="name">NetworkServiceInProcess2</td><td><pre> If the network service is enabled, runs it in process.</pre></td><td>❌</td></tr><tr><td class="name">NoReferrerForPreloadFromSubresource</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">NoSelectionMenuCaching</td><td><pre> Feature which disables caching a previous selection menu object.</pre></td><td>❌</td></tr><tr><td class="name">NoStatePrefetchHoldback</td><td><pre> Feature which holdbacks NoStatePrefetch on all surfaces.</pre></td><td>❌</td></tr><tr><td class="name">NoThrottlingVisibleAgent</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">NoThrowForCSPBlockedWorker</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">OffscreenCanvasPropagateVisibility</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">OffscreenCanvasSyncAnimationState</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">OnDeviceWebSpeech</td><td><pre> Enables the On-Device Web Speech feature on supported devices.</pre></td><td>✅</td></tr><tr><td class="name">OnDeviceWebSpeechGeminiNano</td><td><pre> Enables on-device speech recognition using on-device Gemini Nano.</pre></td><td>❌</td></tr><tr><td class="name">OnDeviceWebSpeechRequiresStickyActivation</td><td><pre> Kill switch for requiring sticky activation in SpeechRecognition.install()
+ set by the experiment (regardless of the actual quality).</pre></td><td>❌</td></tr><tr><td class="name">NetworkServiceInProcess2</td><td><pre> If the network service is enabled, runs it in process.</pre></td><td>❌</td></tr><tr><td class="name">NoReferrerForPreloadFromSubresource</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">NoSelectionMenuCaching</td><td><pre> Feature which disables caching a previous selection menu object.</pre></td><td>❌</td></tr><tr><td class="name">NoStatePrefetchHoldback</td><td><pre> Feature which holdbacks NoStatePrefetch on all surfaces.</pre></td><td>❌</td></tr><tr><td class="name">NoThrottlingVisibleAgent</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">NoThrowForCSPBlockedWorker</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ObserveURLLoaderFactoryDisconnectInProcess</td><td><pre> Kill-switch for observing in-process URLLoaderFactory disconnects in
+ RenderFrameHostImpl and DedicatedWorkerHost when
+ StoragePartition::ResetURLLoaderFactories() runs (e.g., when
+ extensions::WebRequestAPI&#039;s MayHaveProxies() flips on extension load/unload).
+ Disabled by default to avoid extra monitoring pipe overhead on Android
+ WebView and non-desktop Android; overridden to enabled on Desktop Android in
+ ChromeBrowserFieldTrials::RegisterFeatureOverrides().
+ TODO(crbug.com/588357243): Replace this kill-switch with a
+ BUILDFLAG(IS_DESKTOP_ANDROID) check (or remove it if Desktop Android moves
+ to an out-of-process Network Service) once verified.</pre></td><td>❌</td></tr><tr><td class="name">OffscreenCanvasPropagateVisibility</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">OffscreenCanvasSyncAnimationState</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">OnDeviceWebSpeech</td><td><pre> Enables the On-Device Web Speech feature on supported devices.</pre></td><td>✅</td></tr><tr><td class="name">OnDeviceWebSpeechGeminiNano</td><td><pre> Enables on-device speech recognition using on-device Gemini Nano.</pre></td><td>❌</td></tr><tr><td class="name">OnDeviceWebSpeechRequiresStickyActivation</td><td><pre> Kill switch for requiring sticky activation in SpeechRecognition.install()
  for relaxed model downloads. See <a href="https://crbug.com/559063678">https://crbug.com/559063678</a>.</pre></td><td>✅</td></tr><tr><td class="name">OnDeviceWebSpeechSmallExpertModel</td><td><pre> Enables on-device speech recognition using on-device TinyGemma.</pre></td><td>❌</td></tr><tr><td class="name">OnDeviceWebSpeechSmallExpertModelMultiLanguage</td><td><pre> Enables multi-language support for on-device speech recognition using
  on-device TinyGemma.</pre></td><td>✅</td></tr><tr><td class="name">OpenAllUrlsOrFilesOnDrop</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">OptimizeHTMLElementUrls</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">OptimizeMixedContentChecks</td><td><pre> When enabled, fast-exits the mixed-content checks for secure URLs.</pre></td><td>✅</td></tr><tr><td class="name">OptimizeWebRequestProxyForServiceWorkerAutoPreload</td><td><pre> Improve ServiceWorkerAutoPreload coverage by using more accurate web request
  proxy detection.
@@ -734,7 +751,7 @@
  to pre-create an idle speculative RenderFrameHost in a prerender&#039;s warm
  site-locked renderer process on unassigned tabs (e.g., Android native NTP /
  about:blank) when invoked by the embedder, while keeping the primary main
- frame in the initial process. See crbug.com/592806032.</pre></td><td>❌</td></tr><tr><td class="name">PrioritizeMainFrameNavigationNetworkResponse</td><td><pre> When PrioritizeMainFrameNavigationNetworkResponse is enabled, the browser
+ frame in the initial process. See crbug.com/592806032.</pre></td><td>❌</td></tr><tr><td class="name">PrimarySelectionIgnoresScript</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PrioritizeMainFrameNavigationNetworkResponse</td><td><pre> When PrioritizeMainFrameNavigationNetworkResponse is enabled, the browser
  will schedule tasks related to primary main frame navigation network
  responses in a kHighest priority queue.</pre></td><td>❌</td></tr><tr><td class="name">PrivacySandboxAdsAPIsOverride</td><td><pre> Enables exposure of ads APIs in the renderer: Attribution Reporting,
  FLEDGE, Topics, along with a number of other features actively in development
@@ -1035,7 +1052,10 @@
  - &quot;lock&quot; does not match &quot;unlock&quot;.
  Exact matching still occurs when this is disabled, provided
  AIPageContentLabelRemoveRedundant is enabled.</pre></td><td>❌</td></tr><tr><td class="name">AIPageContentOuterBoxMapToAncestorSpace</td><td><pre> Use MapToVisualRectInAncestorSpace for outer bounding boxes, for
- math consistent with visual bounding boxes.</pre></td><td>✅</td></tr><tr><td class="name">AIPageContentPaidContentAnnotation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AIPageContentSkipContentVisibilityAuto</td><td><pre> Do not force content-visibility: auto display locks during AIPageContent
+ math consistent with visual bounding boxes.</pre></td><td>✅</td></tr><tr><td class="name">AIPageContentPaidContentAnnotation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AIPageContentRequirePrePaintCleanForGeometryMapper</td><td><pre> Require PrePaint to have run before setting
+ VisualRectFlag::kUseGeometryMapper in AIPageContentAgent.
+ Killswitch for <a href="https://crbug.com/593895757">https://crbug.com/593895757</a>. Landed in M161, remove
+ after M162.</pre></td><td>✅</td></tr><tr><td class="name">AIPageContentSkipContentVisibilityAuto</td><td><pre> Do not force content-visibility: auto display locks during AIPageContent
  extraction, skipping locked off-screen content-visibility: auto subtrees.</pre></td><td>✅</td></tr><tr><td class="name">AIPageContentSkipUnclickableFixedOverlays</td><td><pre> Let fixed wrappers with pointer-events: none use normal APC container
  skipping instead of preserving them automatically.</pre></td><td>✅</td></tr><tr><td class="name">AIPageContentTrackedElementsIframe</td><td><pre> When enabled, iframe element coordinates will be tracked using the
  Element::SetTrackedElementSubRect() method.</pre></td><td>✅</td></tr><tr><td class="name">AIPageContentTrackedElementsPassword</td><td><pre> When enabled, native or heuristics password element coordinates will be
@@ -1064,7 +1084,7 @@
  <a href="https://issues.chromium.org/issues/483610021">https://issues.chromium.org/issues/483610021</a></pre></td><td>✅</td></tr><tr><td class="name">AnchorPositionAdjustmentWithoutOverflow</td><td><pre> Kill switch for <a href="https://crbug.com/415834974">https://crbug.com/415834974</a> which changes anchor
  positioning adjustments to occur even in cases where there is no
  scrollable overflow.</pre></td><td>✅</td></tr><tr><td class="name">AnchorPositionRelayoutOnScrollEnd</td><td><pre> <a href="https://crbug.com/543008837">https://crbug.com/543008837</a>: Ensure anchor-positioned elements are
- consistent with a full relayout once scrolling stops.</pre></td><td>✅</td></tr><tr><td class="name">AndroidDownloadableFontsMatching</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AnimationEventAnimation</td><td><pre> <a href="https://chromestatus.com/feature/6046278267043840">https://chromestatus.com/feature/6046278267043840</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationProgressAPI</td><td><pre> <a href="https://chromestatus.com/feature/5083257285378048">https://chromestatus.com/feature/5083257285378048</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationRangeRejectRelativeLengths</td><td><pre> <a href="https://issues.chromium.org/issues/546237331">https://issues.chromium.org/issues/546237331</a></pre></td><td>❌</td></tr><tr><td class="name">AnimationTrigger</td><td><pre> <a href="https://drafts.csswg.org/web-animations-2/#triggers">https://drafts.csswg.org/web-animations-2/#triggers</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationWorklet</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AnnotationSpaceForMultiCol</td><td><pre> crbug.com/538260158</pre></td><td>✅</td></tr><tr><td class="name">AnonymousIframe</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AOMAriaRelationshipProperties</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AOMAriaRelationshipPropertiesAriaOwns</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AppearanceBase</td><td><pre> appearance:base for in-page form controls.
+ consistent with a full relayout once scrolling stops.</pre></td><td>✅</td></tr><tr><td class="name">AnimationEventAnimation</td><td><pre> <a href="https://chromestatus.com/feature/6046278267043840">https://chromestatus.com/feature/6046278267043840</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationProgressAPI</td><td><pre> <a href="https://chromestatus.com/feature/5083257285378048">https://chromestatus.com/feature/5083257285378048</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationRangeRejectRelativeLengths</td><td><pre> <a href="https://issues.chromium.org/issues/546237331">https://issues.chromium.org/issues/546237331</a></pre></td><td>❌</td></tr><tr><td class="name">AnimationTrigger</td><td><pre> <a href="https://drafts.csswg.org/web-animations-2/#triggers">https://drafts.csswg.org/web-animations-2/#triggers</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationWorklet</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AnnotationSpaceForMultiCol</td><td><pre> crbug.com/538260158</pre></td><td>✅</td></tr><tr><td class="name">AnonymousIframe</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AOMAriaRelationshipProperties</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AOMAriaRelationshipPropertiesAriaOwns</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AppearanceBase</td><td><pre> appearance:base for in-page form controls.
  <a href="https://drafts.csswg.org/css-forms-1/">https://drafts.csswg.org/css-forms-1/</a>
  <a href="https://issues.chromium.org/issues/450139531">https://issues.chromium.org/issues/450139531</a>
  <a href="https://chromestatus.com/feature/5104958101913600">https://chromestatus.com/feature/5104958101913600</a></pre></td><td>❌</td></tr><tr><td class="name">AppearanceDisplayAdjustmentForWidgetsOnly</td><td><pre> Restricts the <code>display</code> adjustment in LayoutTheme::AdjustStyle() to
@@ -1094,7 +1114,10 @@
  rendering at bidi boundaries.</pre></td><td>❌</td></tr><tr><td class="name">BlinkExtensionWebView</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BlinkExtensionWebViewMediaIntegrity</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BlinkGeometryMapperViewportFastPath</td><td><pre> Whether MapToVisualRectInAncestorSpace() with a null ancestor can
  use the geometry mapper fast path.</pre></td><td>✅</td></tr><tr><td class="name">BlinkLifecycleScriptForbidden</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BlinkRuntimeCallStats</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BlobBytes</td><td><pre> <a href="https://chromestatus.com/feature/4830298126417920">https://chromestatus.com/feature/4830298126417920</a></pre></td><td>✅</td></tr><tr><td class="name">BlockingFocusWithoutUserActivation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">BlockSelectPopupUnfocusedWindow</td><td><pre> Prevents the popup document for the select element from being opened
  if the corresponding OS window is not focused. Enabled in M147, can be
- removed in M150.</pre></td><td>✅</td></tr><tr><td class="name">BoundaryEventDispatchTracksNodeRemoval</td><td><pre> <a href="https://crbug.com/415304289">https://crbug.com/415304289</a>: Mouse and Pointer boundary event dispatch
+ removed in M150.</pre></td><td>✅</td></tr><tr><td class="name">BorderShapeRenderingAdjustments</td><td><pre> Kill switch for CSSWG border-shape rendering adjustments (backdrop-filter
+ bounds, border-style strokes, background-clip areas, overflow,
+ hit-testing, and bounding rects).
+ <a href="https://crbug.com/590217342">https://crbug.com/590217342</a></pre></td><td>❌</td></tr><tr><td class="name">BoundaryEventDispatchTracksNodeRemoval</td><td><pre> <a href="https://crbug.com/415304289">https://crbug.com/415304289</a>: Mouse and Pointer boundary event dispatch
  (i.e. dispatch of enter, leave, over, out events) tracks DOM node removal
  to fix event pairing on ancestor nodes.</pre></td><td>✅</td></tr><tr><td class="name">BoxDecorationBreakCloneLineBreaking</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BreakIteratorRightSingleQuotationMark</td><td><pre> crbug.com/41485013</pre></td><td>✅</td></tr><tr><td class="name">BrowserInitiatedAutomaticPictureInPicture</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BufferedBytesConsumerLimitSize</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">BypassPepcSecurityForTesting</td><td><pre> Bypasses the enforcement of the Page Embedded Permission Control
  security checks. This flag is disabled by default and should only be
@@ -1198,7 +1221,9 @@
  Cookie Store API.</pre></td><td>✅</td></tr><tr><td class="name">CookieStoreAPINoTrailingSlashInPath</td><td><pre> Kill-switch for stopping the Cookie Store API from appending a
  trailing &#039;/&#039; to cookie paths that do not end with &#039;/&#039;.
  <a href="https://crbug.com/458852787">https://crbug.com/458852787</a></pre></td><td>✅</td></tr><tr><td class="name">CookieStoreAPIWhitespaceStripping</td><td><pre> Feature flag for stripping \t and space from Cookie names and values.
- <a href="https://crbug.com/437345480">https://crbug.com/437345480</a></pre></td><td>✅</td></tr><tr><td class="name">CoopRestrictProperties</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">CorrectTemplateFormParsing</td><td><pre> Corrects the handling of &lt;form&gt; elements nested within &lt;template&gt; tags
+ <a href="https://crbug.com/437345480">https://crbug.com/437345480</a></pre></td><td>✅</td></tr><tr><td class="name">CoopRestrictProperties</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">CopyPointerIdOnDiscardedTouchCancel</td><td><pre> Kill switch for <a href="https://crbug.com/581308820">https://crbug.com/581308820</a>. Copies the incoming
+ pointer ID onto synthesized kPointerCancel events when discarding
+ touches targeting a recently moved cross-origin frame.</pre></td><td>✅</td></tr><tr><td class="name">CorrectTemplateFormParsing</td><td><pre> Corrects the handling of &lt;form&gt; elements nested within &lt;template&gt; tags
  in HTML parsing. See <a href="https://crbug.com/352896478">https://crbug.com/352896478</a> for details.</pre></td><td>❌</td></tr><tr><td class="name">CorsRFC1918</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">CpuPerformance</td><td><pre> CPU Performance API
  <a href="https://chromestatus.com/feature/5189864286978048">https://chromestatus.com/feature/5189864286978048</a>
  <a href="https://github.com/WICG/cpu-performance/">https://github.com/WICG/cpu-performance/</a></pre></td><td>✅</td></tr><tr><td class="name">CrashReportingStorageAPI</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">CreateInlineContentsAnonymousBlock</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">CrossOriginStorage</td><td><pre> TODO(crbug.com/547302825): Do not enable this feature before keying COS
@@ -1411,7 +1436,7 @@
  when called from an async task that doesn&#039;t otherwise cause a frame.</pre></td><td>✅</td></tr><tr><td class="name">EditContextCodePointDeletion</td><td><pre> Support code point-based deletion calculations in
  DeleteSurroundingTextInCodePoints() for EditContext.</pre></td><td>✅</td></tr><tr><td class="name">EditContextHandleTextOrSelectionUpdateDuringComposition</td><td><pre> See <a href="https://crbug.com/379170477">https://crbug.com/379170477</a></pre></td><td>❌</td></tr><tr><td class="name">EditContextOnDemand</td><td><pre> See <a href="https://crbug.com/574145399">https://crbug.com/574145399</a> and
  <a href="https://github.com/w3c/edit-context/issues/156">https://github.com/w3c/edit-context/issues/156</a></pre></td><td>❌</td></tr><tr><td class="name">EditContextSelectionUpdateBeforeTextUpdateEvent</td><td><pre> Update EditContext selectionStart/End before TextUpdateEvent while
- handling deletion. See <a href="https://crbug.com/529413105">https://crbug.com/529413105</a></pre></td><td>✅</td></tr><tr><td class="name">EditingApplyStyleSkipUserAgentShadow</td><td><pre> <a href="https://crbug.com/593141620">https://crbug.com/593141620</a></pre></td><td>✅</td></tr><tr><td class="name">EditingCommandAbortOnDocumentChange</td><td><pre> <a href="https://crbug.com/589891966">https://crbug.com/589891966</a></pre></td><td>✅</td></tr><tr><td class="name">EditingParagraphInFlatTreeAvoidShadowBoundaries</td><td><pre> <a href="https://crbug.com/593238628">https://crbug.com/593238628</a></pre></td><td>✅</td></tr><tr><td class="name">EditingPasteListIntoRootListItem</td><td><pre> Merge a pasted single-item list into an empty list item that is
+ handling deletion. See <a href="https://crbug.com/529413105">https://crbug.com/529413105</a></pre></td><td>✅</td></tr><tr><td class="name">EditingApplyStyleSkipUserAgentShadow</td><td><pre> <a href="https://crbug.com/593141620">https://crbug.com/593141620</a></pre></td><td>✅</td></tr><tr><td class="name">EditingCommandAbortOnDocumentChange</td><td><pre> <a href="https://crbug.com/589891966">https://crbug.com/589891966</a></pre></td><td>✅</td></tr><tr><td class="name">EditingDisallowInsertLinkInPlainText</td><td><pre> <a href="https://crbug.com/593195037">https://crbug.com/593195037</a></pre></td><td>✅</td></tr><tr><td class="name">EditingParagraphInFlatTreeAvoidShadowBoundaries</td><td><pre> <a href="https://crbug.com/593238628">https://crbug.com/593238628</a></pre></td><td>✅</td></tr><tr><td class="name">EditingPasteListIntoRootListItem</td><td><pre> Merge a pasted single-item list into an empty list item that is
  itself the editable root instead of nesting the list inside it.
  crbug.com/41103797</pre></td><td>✅</td></tr><tr><td class="name">EditingUseDomPositionApi</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ElasticOverscrollBackgroundPaintLocationFix</td><td><pre> Elastic overscroll requires even solid color background to be painted
  in the border box space to ensure they aren&#039;t shifted away.</pre></td><td>✅</td></tr><tr><td class="name">ElasticOverscrollUseEventDeltaForAxisSelection</td><td><pre> Uses the original event delta to choose the initial elastic overscroll
@@ -1432,8 +1457,7 @@
  fatal in all builds. Kill switch.</pre></td><td>✅</td></tr><tr><td class="name">EntropyIgnoredForFirstVideoFrameLCP</td><td><pre> When enabled, the LCP algorithm ignores image entropy for the first
  video frame. See crbug.com/434659232.</pre></td><td>❌</td></tr><tr><td class="name">EvaluateLcpCandidatesAtPaintTime</td><td><pre> When enabled, LCP and ICP candidates and performance entries are
  evaluated and created at paint time rather than presentation time. See
- crbug.com/454082773.</pre></td><td>❌</td></tr><tr><td class="name">EventPseudoTargetProperty</td><td><pre> <code>event.pseudoTarget</code> property to represent pseudo-elements in events. Returns <code>CSSPseudoElement</code> or null.</pre></td><td>✅</td></tr><tr><td class="name">EventPseudoTargetViewTransitionName</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">EventTimingInteractionCount</td><td><pre> Kill-switch for <a href="https://chromestatus.com/feature/5153386492198912">https://chromestatus.com/feature/5153386492198912</a>
- Added in M144, can be removed in M146.</pre></td><td>✅</td></tr><tr><td class="name">EventTimingMatchingHTML</td><td><pre> Interoperable dispatch timing for transitionrun and media query events.
+ crbug.com/454082773.</pre></td><td>❌</td></tr><tr><td class="name">EventPseudoTargetProperty</td><td><pre> <code>event.pseudoTarget</code> property to represent pseudo-elements in events. Returns <code>CSSPseudoElement</code> or null.</pre></td><td>✅</td></tr><tr><td class="name">EventPseudoTargetViewTransitionName</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">EventTimingMatchingHTML</td><td><pre> Interoperable dispatch timing for transitionrun and media query events.
  <a href="https://chromestatus.com/feature/6312504658624512">https://chromestatus.com/feature/6312504658624512</a></pre></td><td>✅</td></tr><tr><td class="name">EventTimingTargetSelector</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">EventTrigger</td><td><pre> <a href="https://drafts.csswg.org/web-animations-2/#triggers">https://drafts.csswg.org/web-animations-2/#triggers</a></pre></td><td>❌</td></tr><tr><td class="name">ExclusionSpaceCopyOnWrite</td><td><pre> <a href="https://crbug.com/578672563">https://crbug.com/578672563</a></pre></td><td>✅</td></tr><tr><td class="name">ExperimentalContentSecurityPolicyFeatures</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ExperimentalJSProfilerMarkers</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ExperimentalMachineLearningNeuralNetwork</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ExperimentalPolicies</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ExposeRenderTimeNonTaoDelayedImage</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ExtendedTextMetrics</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ExtendSelectionAndDeleteInCodeUnits</td><td><pre> Delete exact UTF-16 code units in
  InputMethodController::ExtendSelectionAndDelete() rather than snapping
  to grapheme cluster boundaries. See <a href="https://crbug.com/505643410">https://crbug.com/505643410</a>.</pre></td><td>✅</td></tr><tr><td class="name">ExtensionDynamicScriptMonitoring</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ExtensionScriptTagging</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ExtensionScriptTaggingTestingAPI</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ExternalPopupMenuClickEvent</td><td><pre> Kill-switch for crbug.com/40434449.
@@ -1480,7 +1504,10 @@
  HTMLFrameOwnerElement into user-agent shadow trees via a CHECK unless
  explicitly opted in with AllowInUserAgentShadowTreeScope.</pre></td><td>✅</td></tr><tr><td class="name">ForceDarkRespectsColorSchemeOnly</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ForcedColors</td><td><pre> TODO(crbug.com/1231644): This flag is being kept (even though the
  feature has shipped) until there are settings to allow users to
- customize the feature.</pre></td><td>✅</td></tr><tr><td class="name">ForceEagerMeasureMemory</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ForceReduceMotion</td><td><pre> <a href="https://github.com/flackr/reduce-motion/blob/main/explainer.md">https://github.com/flackr/reduce-motion/blob/main/explainer.md</a></pre></td><td>❌</td></tr><tr><td class="name">FormSubmissionSandboxCheckBeforeFormData</td><td><pre> Kill switch for early formdata/dialog blocking. crbug.com/574302196.</pre></td><td>✅</td></tr><tr><td class="name">ForwardReasonToFetchBodyAbort</td><td><pre> Flag for rolling out the standardized behavior where fetch calls are
+ customize the feature.</pre></td><td>✅</td></tr><tr><td class="name">ForceEagerMeasureMemory</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ForceReduceMotion</td><td><pre> <a href="https://github.com/flackr/reduce-motion/blob/main/explainer.md">https://github.com/flackr/reduce-motion/blob/main/explainer.md</a></pre></td><td>❌</td></tr><tr><td class="name">ForeignContentPatching</td><td><pre> Enables SVG and MathML &lt;template for&gt; patch targets per
+ <a href="https://github.com/whatwg/html/pull/13389">https://github.com/whatwg/html/pull/13389</a>.
+ <a href="https://crbug.com/431374376">https://crbug.com/431374376</a></pre></td><td>❌</td></tr><tr><td class="name">FormSubmissionSandboxCheckBeforeFormData</td><td><pre> Kill switch for early formdata/dialog blocking. crbug.com/574302196.</pre></td><td>✅</td></tr><tr><td class="name">ForwardBlurEventBehaviorInTemporalInputs</td><td><pre> Killswitch for forwarding BlurEventBehavior in multi-field temporal
+ inputs (M161, <a href="https://crbug.com/595539929">https://crbug.com/595539929</a>).</pre></td><td>✅</td></tr><tr><td class="name">ForwardReasonToFetchBodyAbort</td><td><pre> Flag for rolling out the standardized behavior where fetch calls are
  rejected with the reason provided to the abort controller, if one was
  provided. See crbug.com/502133195</pre></td><td>✅</td></tr><tr><td class="name">FractionalScrollOffsets</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">FractionalScrollOffsetsForWebAPI</td><td><pre> <a href="https://crbug.com/40384509">https://crbug.com/40384509</a>.</pre></td><td>❌</td></tr><tr><td class="name">FragmentedBoxVisualOverflow</td><td><pre> Kill switch for <a href="https://crbug.com/581341594">https://crbug.com/581341594</a>.</pre></td><td>✅</td></tr><tr><td class="name">FragmentedOofInCb</td><td><pre> Generate layout fragments for out-of-flow positioned elements as
  children of their actual containing block - ALSO when inside block
@@ -1491,7 +1518,7 @@
  removed in M158.</pre></td><td>✅</td></tr><tr><td class="name">GeolocationElement</td><td><pre> Tracking bug for the implementation: <a href="https://crbug.com/430204832">https://crbug.com/430204832</a></pre></td><td>✅</td></tr><tr><td class="name">GeometryMapperSingularTransformFix</td><td><pre> A feature flag that controls whether the geometry mapper singular
  transform fix is enabled.
  <a href="https://issues.chromium.org/issues/441128445">https://issues.chromium.org/issues/441128445</a></pre></td><td>✅</td></tr><tr><td class="name">GeometryUtils</td><td><pre> GeometryUtils mixin.
- <a href="https://drafts.csswg.org/cssom-view/#the-geometryutils-interface">https://drafts.csswg.org/cssom-view/#the-geometryutils-interface</a></pre></td><td>❌</td></tr><tr><td class="name">GeometryUtilsForCSSPseudoElement</td><td><pre> GeometryUtils for CSSPseudoElement interface.
+ <a href="https://drafts.csswg.org/cssom-view/#the-geometryutils-interface">https://drafts.csswg.org/cssom-view/#the-geometryutils-interface</a></pre></td><td>✅</td></tr><tr><td class="name">GeometryUtilsForCSSPseudoElement</td><td><pre> GeometryUtils for CSSPseudoElement interface.
  <a href="https://www.w3.org/TR/cssom-view-1/#the-geometryutils-interface">https://www.w3.org/TR/cssom-view-1/#the-geometryutils-interface</a></pre></td><td>❌</td></tr><tr><td class="name">GetAllScreensMedia</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">GetDisplayMedia</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">GetDisplayMediaAudioSelection</td><td><pre> When a Web application calls getDisplayMedia(), allow a hint to be
  provided as to whether the Web application prefers prioritizing audio
  capture.
@@ -1555,23 +1582,22 @@
  This helps when debugging flaky tests caused by parser
  yielding heuristics.</pre></td><td>❌</td></tr><tr><td class="name">HTMLParserYieldByUserTiming</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HTMLPatchingMarkerMap</td><td><pre> Indexes &lt;?start&gt; and &lt;?marker&gt; processing instructions by name so
  &lt;template for&gt; lookup is O(1) instead of walking the DOM tree.
- <a href="https://crbug.com/590209746">https://crbug.com/590209746</a></pre></td><td>✅</td></tr><tr><td class="name">HTMLPatchingOnlyHTMLTarget</td><td><pre> Kill switch for rejecting non-HTML (e.g. SVG/MathML) targets in
- &lt;template for&gt; DOM patching.</pre></td><td>✅</td></tr><tr><td class="name">HTMLPlugInDeferStyleRecalcImageLoad</td><td><pre> Defers image loads triggered from
+ <a href="https://crbug.com/590209746">https://crbug.com/590209746</a></pre></td><td>✅</td></tr><tr><td class="name">HTMLPlugInDeferStyleRecalcImageLoad</td><td><pre> Defers image loads triggered from
  HTMLPlugInElement::CustomStyleForLayoutObject to a DOM manipulation
  task instead of loading synchronously during style recalc.
  <a href="https://crbug.com/575053155">https://crbug.com/575053155</a></pre></td><td>✅</td></tr><tr><td class="name">HTMLPrintingArtifactAnnotations</td><td><pre> When enabled, specifies visual affordances for printing such as headers,
  footers and page numbers, to be PDF annotations.
  See section 14.8.2.2.1 here for info:
  <a href="https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf">https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf</a></pre></td><td>✅</td></tr><tr><td class="name">HTMLSwitchAttribute</td><td><pre> Enables the switch attribute on &lt;input type=&quot;checkbox&quot;&gt;.
- <a href="https://open-ui.org/components/switch.attribute.explainer/">https://open-ui.org/components/switch.attribute.explainer/</a></pre></td><td>❌</td></tr><tr><td class="name">HyphenVerticalOrientationFix</td><td><pre> Use orientation segmentation for hyphenation strings in vertical mixed
- text, so characters such as &quot;+=&quot; render sideways instead of upright.
- <a href="https://crbug.com/562849567">https://crbug.com/562849567</a></pre></td><td>✅</td></tr><tr><td class="name">ICUCapitalization</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">IcuSearchLengthLimit</td><td><pre> crbug.com/580881866</pre></td><td>✅</td></tr><tr><td class="name">IgnoreCrossOriginViewInMouseEvent</td><td><pre> Killswitch for ignoring cross-origin <code>view</code> when computing MouseEvent
+ <a href="https://open-ui.org/components/switch.attribute.explainer/">https://open-ui.org/components/switch.attribute.explainer/</a></pre></td><td>❌</td></tr><tr><td class="name">ICUCapitalization</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">IcuSearchLengthLimit</td><td><pre> crbug.com/580881866</pre></td><td>✅</td></tr><tr><td class="name">IgnoreCrossOriginViewInMouseEvent</td><td><pre> Killswitch for ignoring cross-origin <code>view</code> when computing MouseEvent
  coordinates (pageX/pageY and layout zoom factor).
- crbug.com/502106465</pre></td><td>✅</td></tr><tr><td class="name">IgnoreSchemeExemptionForImportScriptsMimeTypeCheck</td><td><pre> Makes importScripts() reject data:, blob: and filesystem: URLs unless
+ crbug.com/502106465, crbug.com/595857998</pre></td><td>✅</td></tr><tr><td class="name">IgnoreSchemeExemptionForImportScriptsMimeTypeCheck</td><td><pre> Makes importScripts() reject data:, blob: and filesystem: URLs unless
  their MIME type is a JavaScript MIME type.
  <a href="https://html.spec.whatwg.org/C/#fetch-a-classic-worker-imported-script">https://html.spec.whatwg.org/C/#fetch-a-classic-worker-imported-script</a>
  <a href="https://github.com/whatwg/html/issues/8869">https://github.com/whatwg/html/issues/8869</a>
- crbug.com/582540332</pre></td><td>❌</td></tr><tr><td class="name">ImageDataPixelFormat</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ImageDocumentUseLayoutWidth</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ImageSrcsetReselection</td><td><pre> Srcset images respond to viewport/zoom changes by
+ crbug.com/582540332</pre></td><td>❌</td></tr><tr><td class="name">ImageDataPixelFormat</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ImageDecodeSettleInTask</td><td><pre> Kill switch for settling HTMLImageElement/SVGImageElement decode()
+ promises in a task, as specified in
+ <a href="https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-decode">https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-decode</a></pre></td><td>✅</td></tr><tr><td class="name">ImageDocumentUseLayoutWidth</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ImageSrcsetReselection</td><td><pre> Srcset images respond to viewport/zoom changes by
  re-selecting the best candidate, including for
  x-descriptors.
  <a href="https://crbug.com/41385706">https://crbug.com/41385706</a></pre></td><td>✅</td></tr><tr><td class="name">ImageSrcsetReselectionForSrcCandidate</td><td><pre> Srcset images also re-select the best candidate on viewport/zoom
@@ -1770,7 +1796,9 @@
  result in the same behavior. Added in M147, should be safe to remove
  in M150.</pre></td><td>✅</td></tr><tr><td class="name">OverlayProperty</td><td><pre> Enables the CSS overlay property. When this flag is disabled, top
  layer exit animations will work without the need for using the overlay
- property.</pre></td><td>✅</td></tr><tr><td class="name">OverscrollAreas</td><td><pre> <a href="https://chromestatus.com/feature/5261280285949952">https://chromestatus.com/feature/5261280285949952</a></pre></td><td>❌</td></tr><tr><td class="name">PagePopup</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PagePopupCopyPaste</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PageSwapEvent</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PaintCaretAfterInnerEditorPaint</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PaintHoldingForIframes</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PaintTimingContentImagePseudoElements</td><td><pre> Makes images generated by the &quot;content&quot; property on a pseudo element
+ property.</pre></td><td>✅</td></tr><tr><td class="name">OverscrollAreas</td><td><pre> <a href="https://chromestatus.com/feature/5261280285949952">https://chromestatus.com/feature/5261280285949952</a></pre></td><td>❌</td></tr><tr><td class="name">PageAnimatorSkipWhenPaused</td><td><pre> Kill switch for skipping <code>PageAnimator::ServiceScriptedAnimations()</code>
+ steps and rescheduling on unpause while <code>Page::Paused()</code> is true.
+ See <a href="https://crbug.com/589392156">https://crbug.com/589392156</a>; remove in M163.</pre></td><td>✅</td></tr><tr><td class="name">PagePopup</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PagePopupCopyPaste</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PageSwapEvent</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PaintCaretAfterInnerEditorPaint</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PaintHoldingForIframes</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PaintTimingContentImagePseudoElements</td><td><pre> Makes images generated by the &quot;content&quot; property on a pseudo element
  (which are laid out as anonymous LayoutImages) eligible for Paint
  Timing, attributed to the originating element. See
  <a href="https://github.com/w3c/element-timing/issues/74">https://github.com/w3c/element-timing/issues/74</a>.</pre></td><td>❌</td></tr><tr><td class="name">PaintUnderInvalidationChecking</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PartitionVisitedLinkDatabaseWithSelfLinks</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PasswordReveal</td><td><pre> This is to add an option to enable the Reveal button on password inputs while waiting ::reveal gets standardized.</pre></td><td>❌</td></tr><tr><td class="name">PasteMultilineTextIntoTableCellAsBlocks</td><td><pre> Pastes multi-line plain text into a table cell as block elements
@@ -1825,7 +1853,9 @@
  control is not focused or has a post-layout selection restore pending,
  instead of being refreshed from the live DOM selection. Kill switch
  for <a href="https://crbug.com/40884623">https://crbug.com/40884623</a>. This feature ships in M154 and can be
- removed in M156.</pre></td><td>✅</td></tr><tr><td class="name">PreventTextSelectionJump</td><td><pre> When enabled, fixes selection jumping when drag-selecting out of
+ removed in M156.</pre></td><td>✅</td></tr><tr><td class="name">PreventReentrantEditing</td><td><pre> Prevents re-entrant editing operations (e.g. execCommand, typing,
+ undo/redo) while an editing command or undo/redo step is in progress.
+ <a href="https://crbug.com/595953139">https://crbug.com/595953139</a></pre></td><td>✅</td></tr><tr><td class="name">PreventTextSelectionJump</td><td><pre> When enabled, fixes selection jumping when drag-selecting out of
  a float box boundary.
  See <a href="https://crbug.com/41340914">https://crbug.com/41340914</a></pre></td><td>✅</td></tr><tr><td class="name">PrivateNetworkAccessNullIpAddress</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PrivateStateTokens</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PrivateStateTokensAlwaysAllowIssuance</td><td><pre> Always allow trust token issuance (so long as the base::Feature
  is enabled). Used for testing; circumvents a runtime check that,
@@ -1879,7 +1909,10 @@
  by LocalFrameRoot.
  crbug.com/593423268</pre></td><td>✅</td></tr><tr><td class="name">RetargetEventsInPointerEventLists</td><td><pre> Retarget coalesced and predicted events in PointerEvent across shadow
  boundaries.
- crbug.com/515272369</pre></td><td>✅</td></tr><tr><td class="name">RetargetTouchEventLists</td><td><pre> Prevent TouchEvent touch lists from leaking shadow DOM nodes after
+ crbug.com/515272369</pre></td><td>✅</td></tr><tr><td class="name">RetargetEventTargetInDefaultEventHandlers</td><td><pre> Kill switch. If enabled, Event.target is retargeted against the
+ document while default event handlers and activation behavior run, so
+ that script run from there can&#039;t observe nodes in shadow trees.
+ <a href="https://crbug.com/594581940">https://crbug.com/594581940</a>. Added in M161, remove after M164.</pre></td><td>✅</td></tr><tr><td class="name">RetargetTouchEventLists</td><td><pre> Prevent TouchEvent touch lists from leaking shadow DOM nodes after
  DOM mutations or post-dispatch.
  crbug.com/591913137</pre></td><td>✅</td></tr><tr><td class="name">RootScrollbarFollowsBrowserTheme</td><td><pre> If enabled, makes the root scrollbars&#039; foreground elements follow the
  browser</pre></td><td>❌</td></tr><tr><td class="name">RouteMatching</td><td><pre> Route matching, @route CSS rule.
@@ -1891,7 +1924,7 @@
  Deprecation Trial is enabled.
  TODO(<a href="https://crbug.com/822696">https://crbug.com/822696</a>): Remove when origin trial ends.</pre></td><td>❌</td></tr><tr><td class="name">RTCLegacyDiagnosticLogging</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCPeerConnectionCreateDTMFSender</td><td><pre> Non-standard RTCPeerConnection.createDTMFSender() method. Off by
  default (method removed). Enable via Finch to restore if sites break.
- <a href="https://crbug.com/553274713">https://crbug.com/553274713</a></pre></td><td>❌</td></tr><tr><td class="name">RTCRequireSessionDescriptionType</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCRtpEncodingParametersCodec</td><td><pre> Enables the use of |RTCRtpEncodingParameters.codec|</pre></td><td>✅</td></tr><tr><td class="name">RtcRtpHeaderEncryptionPolicy</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCRtpScaleResolutionDownTo</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RTCRtpScriptTransform</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RTCRtpScriptTransformerGenerateKeyFrame</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCRtpTransport</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCStatsRelativePacketArrivalDelay</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCSvcScalabilityMode</td><td><pre> Enables the use of SVC scalability mode in WebRTC.
+ <a href="https://crbug.com/553274713">https://crbug.com/553274713</a></pre></td><td>❌</td></tr><tr><td class="name">RTCRequireSessionDescriptionType</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCRtpEncodingParametersCodec</td><td><pre> Enables the use of |RTCRtpEncodingParameters.codec|</pre></td><td>✅</td></tr><tr><td class="name">RtcRtpHeaderEncryptionPolicy</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCRtpScaleResolutionDownTo</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RTCRtpScriptTransform</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RTCRtpScriptTransformerGenerateKeyFrame</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCRtpSFrameTransform</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCRtpTransport</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCStatsRelativePacketArrivalDelay</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">RTCSvcScalabilityMode</td><td><pre> Enables the use of SVC scalability mode in WebRTC.
  Spec: <a href="https://w3c.github.io/webrtc-svc/">https://w3c.github.io/webrtc-svc/</a></pre></td><td>✅</td></tr><tr><td class="name">RubyAnnotationPropagationByAncestry</td><td><pre> <a href="https://crbug.com/591950863">https://crbug.com/591950863</a></pre></td><td>✅</td></tr><tr><td class="name">RubyDeferFloats</td><td><pre> <a href="https://crbug.com/591253706">https://crbug.com/591253706</a></pre></td><td>✅</td></tr><tr><td class="name">RubyHandleOverflowBreakToken</td><td><pre> <a href="https://crbug.com/591937782">https://crbug.com/591937782</a></pre></td><td>✅</td></tr><tr><td class="name">RubyOverflowWrapDeferToOuterLine</td><td><pre> Lets the outer line breaker, not the sub-line breakers for ruby base
  and annotations, decide when to apply <code>overflow-wrap</code> emergency
  breaking, so a ruby wraps at an earlier break opportunity first.
@@ -2083,7 +2116,8 @@
  2D affine matrix.
  <a href="https://issues.chromium.org/41310059">https://issues.chromium.org/41310059</a></pre></td><td>❌</td></tr><tr><td class="name">SVGEmbeddedAsReplacedElement</td><td><pre> Treat SVG documents in &lt;object&gt;/&lt;embed&gt; as replaced elements
  <a href="https://issues.chromium.org/41302806">https://issues.chromium.org/41302806</a></pre></td><td>❌</td></tr><tr><td class="name">SvgEmptyBBoxForNonRendered</td><td><pre> getBBox() returns the empty rect for shapes that are not rendered,
- i.e. zero/negative geometry or a non-rendered ancestor.</pre></td><td>✅</td></tr><tr><td class="name">SvgEnableTextDecorationCssStyling</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFallBackToContainerSize</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFeImageEXIFOrientation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFeImageSkipHiddenContainerViewportDependence</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFilterPaintsForHiddenContent</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFilterUserSpaceViewportForSvg</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgHyperlinkElementUtils</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgIgnoreNegativeEllipseRadii</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageAnimationReset</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageDeferRelease</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageDeferShutdown</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageNonUniformScalingFix</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgIncrementalStyle</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgInlineRootPixelSnappingScaleAdjustment</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgInstanceSyncOptimization</td><td><pre> When enabled, short-circuits shadow instance synchronization when SVG
+ i.e. zero/negative geometry or a non-rendered ancestor.</pre></td><td>✅</td></tr><tr><td class="name">SvgEnableTextDecorationCssStyling</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFallBackToContainerSize</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFeImageEXIFOrientation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFeImageSkipHiddenContainerViewportDependence</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFilterPaintsForHiddenContent</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgHyperlinkElementUtils</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgIgnoreNegativeEllipseRadii</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageAnimationReset</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageDeferRelease</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageDeferShutdown</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageNonUniformScalingFix</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageStripFragmentDirective</td><td><pre> Kill switch for stripping &quot;:~:&quot; fragment directives during SVG image
+ view lookup.</pre></td><td>✅</td></tr><tr><td class="name">SvgIncrementalStyle</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgInlineRootPixelSnappingScaleAdjustment</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgInstanceSyncOptimization</td><td><pre> When enabled, short-circuits shadow instance synchronization when SVG
  elements cannot have instances (no rare data).</pre></td><td>✅</td></tr><tr><td class="name">SvgLengthNegativeValueHandling</td><td><pre> Reject negative SVGLengths earlier when parsing.</pre></td><td>✅</td></tr><tr><td class="name">SvgLengthResolveUnparsedValue</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgNaturalSizeOnlyAbsoluteNumeric</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgNewZoom</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgOverflowAutoClipsViewport</td><td><pre> Kill switch for clipping nested SVG viewports with <code>overflow: auto</code>.
  <a href="https://crbug.com/491070386">https://crbug.com/491070386</a></pre></td><td>✅</td></tr><tr><td class="name">SvgPathArcFlagZeroThreshold</td><td><pre> Interpolate SVG path arc flags per SVG 2: any interpolated value &gt; 0 is
  true. <a href="https://crbug.com/514531762">https://crbug.com/514531762</a></pre></td><td>❌</td></tr><tr><td class="name">SVGPathDataAPI</td><td><pre> Structured access to SVG path segments via getPathData/setPathData.
@@ -2241,7 +2275,14 @@
  leaks.</pre></td><td>✅</td></tr><tr><td class="name">WebIdentityDigitalCredentials</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">WebIdentityDigitalCredentialsCreation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">WebIDLBigIntUsesToBigInt</td><td><pre> Kill switch for making BigInt handling in WebIDL use ToBigInt.</pre></td><td>✅</td></tr><tr><td class="name">WebMCP</td><td><pre> Imperative WebMCP: <code>document.modelContext</code> and its tool
  registration/execution APIs. See also <code>DeclarativeWebMCP</code>.</pre></td><td>❌</td></tr><tr><td class="name">WebMCPContinuations</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">WebMCPDeclarativeFileInput</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">WebMCPFormAssociatedCustomElements</td><td><pre> Support for form-associated custom elements in declarative
  WebMCP tools.</pre></td><td>❌</td></tr><tr><td class="name">WebMCPv2</td><td><pre> The WebMCP APIs on <code>window</code> that will replace <code>document.modelContext</code>.
- Implies <code>WebMCP</code> (see <code>implied_by</code> there).</pre></td><td>❌</td></tr><tr><td class="name">WebNFC</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">WebOTP</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">WebPreferences</td><td><pre> <a href="https://wicg.github.io/web-preferences-api/">https://wicg.github.io/web-preferences-api/</a></pre></td><td>❌</td></tr><tr><td class="name">WebPrinting</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">WebRtcSctpSnap</td><td><pre> Experimental implementation of
+ Implies <code>WebMCP</code> (see <code>implied_by</code> there).</pre></td><td>❌</td></tr><tr><td class="name">WebNFC</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">WebOTP</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">WebPreferences</td><td><pre> <a href="https://wicg.github.io/web-preferences-api/">https://wicg.github.io/web-preferences-api/</a></pre></td><td>❌</td></tr><tr><td class="name">WebPrinting</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">WebRtcDeferReplaceTrackTask</td><td><pre> If enabled, RTCRtpSender.replaceTrack() defers posting to the signaling
+ thread by one main-thread task so same-turn synchronous operations
+ (such as addTrack() or removeTrack()) execute first, and leaves the
+ promise pending if the RTCPeerConnection closes while replaceTrack()
+ is in flight.
+
+ TODO(crbug.com/595034511): Kill switch landed in M162; remove in M164
+ once the new behavior has been stable without regressions.</pre></td><td>✅</td></tr><tr><td class="name">WebRtcSctpSnap</td><td><pre> Experimental implementation of
  <a href="https://www.ietf.org/archive/id/draft-hancke-tsvwg-snap-00.html">https://www.ietf.org/archive/id/draft-hancke-tsvwg-snap-00.html</a></pre></td><td>❌</td></tr><tr><td class="name">WebSerialWorldIsolatedCache</td><td><pre> Restricts the sharing of SerialPort instances across different V8
  worlds (e.g., main world and isolated worlds) to prevent cross-world
  leaks.</pre></td><td>✅</td></tr><tr><td class="name">WebShare</td><td><pre> WebShare is enabled by default on Android (non-WebView), Win, ChromeOS, and Mac.
@@ -2301,7 +2342,11 @@
  actual enabled state of XSLT. It merely changes the console error that
  gets emitted if XSLT is disabled. When this flag is true, a &quot;special
  trial run&quot; message is used.
- crbug.com/435623334.</pre></td><td>❌</td></tr>        </tbody>
+ crbug.com/435623334.</pre></td><td>❌</td></tr><tr><td class="name">XSLTTransformToFragmentDirectDOM</td><td><pre> Kill switch for building the DocumentFragment directly from libxslt&#039;s
+ result tree when XSLTProcessor.transformToFragment() runs a stylesheet
+ with no explicit &lt;xsl:output method&gt;, instead of forcing HTML
+ serialization and HTML fragment re-parsing.
+ <a href="https://crbug.com/581416036">https://crbug.com/581416036</a></pre></td><td>✅</td></tr>        </tbody>
       </table>
     </div>
     <div class="container is-fluid">
@@ -3161,7 +3206,6 @@
         "dismissed_gemini_iph": "",
         "dismissed_history_scope_promo": "",
         "focused_srp_web_count": "",
-        "fusebox_aim_query_submitted": "",
         "is_in_bottom_position": "",
         "keyword_space_triggering_enabled": "",
         "prevent_url_elisions": "",
@@ -3677,6 +3721,7 @@
     },
     "signin": {
         "account_preview": {
+            "daily_state_last_recorded": "",
             "selection_heuristic_scores_last_recorded": "",
             "switching_heuristic_last_recorded": ""
         },
@@ -3694,6 +3739,10 @@
         "AutofillSignInPromoDismissCount": "",
         "BookmarkSignInPromoShownCount": "",
         "bound_session_credentials_enabled": "",
+        "google_web_account_alignment": {
+            "unparameterized_active_days_bitmask": "",
+            "unparameterized_last_active_day": ""
+        },
         "HistoryPageHistorySyncPromoLastDismissedTimestampPerProfile": "",
         "HistoryPageHistorySyncPromoShownAfterDismissalPerProfile": "",
         "HistoryPageHistorySyncPromoShownCount": "",
@@ -4101,7 +4150,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-        <strong>Updated</strong>: 2026-12-14. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
+        <strong>Updated</strong>: 2026-12-15. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
       </p>
     </div>
   </footer>
