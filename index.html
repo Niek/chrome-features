@@ -130,7 +130,11 @@
  This feature can be thought of as &quot;lightweight&quot; multi-label support.
  TODO(crbug.com/320965828): Remove when launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillBetterMetadataRandomizationAndThrottling</td><td><pre> When enabled, randomized field metadata is seeded with each upload&#039;s own form
  signature and each upload in a submission is throttled independently.
- TODO(crbug.com/569882071): Remove once rolled out.</pre></td><td>✅</td></tr><tr><td class="name">AutofillCheckTriggeringFieldDoesNotChangeDuringFilling</td><td><pre> Check that between the time a filling flow is triggered and the popup being
+ TODO(crbug.com/569882071): Remove once rolled out.</pre></td><td>✅</td></tr><tr><td class="name">AutofillBlockCertErrorExceptions</td><td><pre> Kill switch: If enabled, <code>AutofillClient::IsContextSecure()</code> returns false
+ when the primary main frame&#039;s host had or has a TLS certificate error allow
+ exception, even if the committed navigation entry carries no certificate
+ error (e.g. for opener-written <code>about:blank</code> popups).
+ TODO(crbug.com/596289882): Remove once rolled out.</pre></td><td>✅</td></tr><tr><td class="name">AutofillCheckTriggeringFieldDoesNotChangeDuringFilling</td><td><pre> Check that between the time a filling flow is triggered and the popup being
  displayed, the field id to anchor the popup on did not change.
  TODO(crbug.com/8233280): This is a kill-switch feature, remove once we are
  sure no bug was introduced.</pre></td><td>✅</td></tr><tr><td class="name">AutofillComplementCountryUsingPhoneNumber</td><td><pre> When enabled, deduce country of a new address profile based on the phone
@@ -352,11 +356,7 @@
  specific request.</pre></td><td>✅</td></tr><tr><td class="name">CacheControlNoStoreEnterBackForwardCache</td><td><pre> Allows pages with cache-control:no-store to enter the back/forward cache.
  Feature params can specify whether pages with cache-control:no-store can be
  restored if cookies change / if HTTPOnly cookies change.
- TODO(crbug.com/40189625): Remove this feature and clean up.</pre></td><td>✅</td></tr><tr><td class="name">CacheDocumentOutgoingReferrer</td><td><pre> When enabled, caches the stripped outgoing referrer URL on Document.</pre></td><td>✅</td></tr><tr><td class="name">CacheStorageCodeCacheHintHeader</td><td><pre> When enabled allows the header name used in the blink
- CacheStorageCodeCacheHint runtime feature to be modified.  This runtime
- feature disables generating full code cache for responses stored in
- cache_storage during a service worker install event.  The runtime feature
- must be enabled via the blink runtime feature mechanism, however.</pre></td><td>❌</td></tr><tr><td class="name">Canvas2DHibernation</td><td><pre> Temporarily disabled due to issues:
+ TODO(crbug.com/40189625): Remove this feature and clean up.</pre></td><td>✅</td></tr><tr><td class="name">CacheDocumentOutgoingReferrer</td><td><pre> When enabled, caches the stripped outgoing referrer URL on Document.</pre></td><td>✅</td></tr><tr><td class="name">Canvas2DHibernation</td><td><pre> Temporarily disabled due to issues:
  - PDF blank previews
  - Canvas corruption on ARM64 macOS
  See <a href="https://g-issues.chromium.org/issues/328755781">https://g-issues.chromium.org/issues/328755781</a></pre></td><td>❌</td></tr><tr><td class="name">Canvas2DHibernationDefer</td><td><pre> Defer canvas hibernation when visibility changed.</pre></td><td>❌</td></tr><tr><td class="name">Canvas2DHibernationNoSmallCanvas</td><td><pre> Don&#039;t hibernate small canvas elements.</pre></td><td>❌</td></tr><tr><td class="name">Canvas2DHibernationReleaseTransferMemory</td><td><pre> When hibernating, make sure that the just-used transfer memory (to transfer
@@ -387,7 +387,9 @@
  details.</pre></td><td>✅</td></tr><tr><td class="name">ChildProcessSecurityPolicyRust</td><td><pre> Enables the experimental Rust implementation of ChildProcessSecurityPolicy.
  This includes managing global state but not per-process ProcessState (which
  is handled by the ChildProcessSecurityPolicyRustProcessState feature). See
- <a href="https://crbug.com/482216433">https://crbug.com/482216433</a>.</pre></td><td>❌</td></tr><tr><td class="name">ChildProcessSecurityPolicyRustProcessState</td><td><pre> Controls whether the Rust implementation of ChildProcessSecurityPolicy
+ <a href="https://crbug.com/482216433">https://crbug.com/482216433</a>.
+ TODO(crbug.com/482216433): Enable by default on Android once it finishes
+ field trials there.</pre></td><td>✅</td></tr><tr><td class="name">ChildProcessSecurityPolicyRustProcessState</td><td><pre> Controls whether the Rust implementation of ChildProcessSecurityPolicy
  manages per-process ProcessState. Only takes effect if
  ChildProcessSecurityPolicyRust is also enabled (for the global state). See
  <a href="https://crbug.com/522872468">https://crbug.com/522872468</a></pre></td><td>❌</td></tr><tr><td class="name">ClearCrossSiteCrossBrowsingContextGroupWindowName</td><td><pre> Clear the window.name property for the top-level cross-site navigations that
@@ -448,7 +450,8 @@
  Performance Panel, which (when clicked) call into a DevTools extension.</pre></td><td>❌</td></tr><tr><td class="name">EnableRtcpReporting</td><td><pre> Controls whether the Mirroring Service will fetch, analyze, and store
  information on the quality of the session using RTCP logs.</pre></td><td>✅</td></tr><tr><td class="name">EnableTabMuting</td><td><pre> Enables user control over muting tab audio from the tab strip.</pre></td><td>❌</td></tr><tr><td class="name">EncryptedMediaOcclusionTracking</td><td><pre> Enables tracking the occlusion of HW secure encrypted video elements.
  The HW secure check is OS agnostic, but this switch is currently only
- enabled by default on Windows, and not used for other platforms.</pre></td><td>❌</td></tr><tr><td class="name">EnforceDedicatedWorkerSameOriginCheck</td><td><pre> Enforce same-origin check for dedicated worker script URLs.
+ enabled by default on Windows, and not used for other platforms.</pre></td><td>❌</td></tr><tr><td class="name">EncryptedMediaWebAudioRestriction</td><td><pre> Applies W3C EME section 7.6 media element restrictions to audio accessible
+ to script (WebAudio and element capture).</pre></td><td>❌</td></tr><tr><td class="name">EnforceDedicatedWorkerSameOriginCheck</td><td><pre> Enforce same-origin check for dedicated worker script URLs.
  See <a href="https://crbug.com/496253755">https://crbug.com/496253755</a>.</pre></td><td>✅</td></tr><tr><td class="name">EnforceNoopenerOnBlobURLNavigation</td><td><pre> Prevents an opener from being returned when a BlobURL is cross-site to the
  window&#039;s top-level site.</pre></td><td>✅</td></tr><tr><td class="name">EnforcePdfBlobRestrictions</td><td><pre> Killswitch for restrictions on blob URL creation in PDF processes, in case
  regressions are encountered in the wild. See <a href="https://crbug.com/540051167">https://crbug.com/540051167</a>.</pre></td><td>✅</td></tr><tr><td class="name">EnforceSharedWorkerSameOriginCheck</td><td><pre> Enforce same-origin check for shared worker script URLs.
@@ -554,7 +557,9 @@
  a time period. It also adds noise to the thresholds used. This is separate
  from the intervention feature so it does not interfere with field trial
  activation, as this blocklist is created for every user, and noise is decided
- prior to seeing a heavy ad.</pre></td><td>✅</td></tr><tr><td class="name">HTMLTokenizerSimdScan</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HttpDiskCachePrewarming</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IamfWebAudioStreamLayout</td><td><pre> Killswitch for rendering IAMF to the stream&#039;s channel layout when the sink
+ prior to seeing a heavy ad.</pre></td><td>✅</td></tr><tr><td class="name">HlsEnforceManifestMimeAndNosniff</td><td><pre> Killswitch for enforcing HLS manifest MIME type and X-Content-Type-Options:
+ nosniff checks (crbug.com/590071819).</pre></td><td>✅</td></tr><tr><td class="name">HlsRestrictCrossOriginManifests</td><td><pre> Killswitch for rejecting tainted cross-origin HLS manifests and defaulting
+ unspecified HLS fetches to CORS anonymous (crbug.com/590071819).</pre></td><td>✅</td></tr><tr><td class="name">HTMLTokenizerSimdScan</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HttpDiskCachePrewarming</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IamfWebAudioStreamLayout</td><td><pre> Killswitch for rendering IAMF to the stream&#039;s channel layout when the sink
  prefers the stream layout (e.g. WebAudio MediaElementAudioSourceNode).
  Owner: lowkey@chromium.org. Expiry: M164.</pre></td><td>✅</td></tr><tr><td class="name">IDBDatabaseExternalMemoryAccounting</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IdbSqliteBackingStore</td><td><pre> This flag unconditionally enables the SQLite backing store. Used for
  about:flags.</pre></td><td>❌</td></tr><tr><td class="name">IdbSqliteOnDiskRollout</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IgnoreDuplicateNavs</td><td><pre> Controls whether we ignore duplicate navigations or not, in favor of
@@ -870,7 +875,10 @@
  reuse.</pre></td><td>✅</td></tr><tr><td class="name">SubSampleWindowProxyUsageMetrics</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SuggestionManageButtonSplitForEnhancedAutofill</td><td><pre> When enabled, &quot;Manage information&quot; menu item for enhanced autofill will
  redirect user either to &quot;/travel&quot; or &quot;/identityDocs&quot; pages instead of
  &quot;/yourSavedInfo&quot; always.</pre></td><td>✅</td></tr><tr><td class="name">SuppressDifferentOriginSubframeJSDialogs</td><td><pre> Disallows window.{alert, prompt, confirm} if triggered inside a subframe that
- is not same origin with the main frame.</pre></td><td>❌</td></tr><tr><td class="name">SyntheticPointerActions</td><td><pre> Dispatch touch events to &quot;SyntheticGestureController&quot; for events from
+ is not same origin with the main frame.</pre></td><td>❌</td></tr><tr><td class="name">SwitchRendererOnLateSetCdm</td><td><pre> Switches to the CDM&#039;s required renderer via a pipeline restart when SetCdm()
+ is called after a different renderer is already active (e.g. clear playback
+ transitioning to encrypted playback). Owner: xhwang@chromium.org.
+ TODO(b/591221182): Remove in M166 once stable.</pre></td><td>✅</td></tr><tr><td class="name">SyntheticPointerActions</td><td><pre> Dispatch touch events to &quot;SyntheticGestureController&quot; for events from
  Devtool Protocol Input.dispatchTouchEvent to simulate touch events close to
  real OS events.</pre></td><td>❌</td></tr><tr><td class="name">ThreadedBodyLoader</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ThreadedPreloadScanner</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ThrottleFullscreenVideoActiveTab</td><td><pre> Enables throttling of the active (visible) page&#039;s throttleable task queues
  (JS timers) to 1 Hz while it contains an effectively-fullscreen video, to
@@ -920,7 +928,7 @@
    2. The only exception is CDM so we use a lock inside MojoCdmServiceContext
    for thread safety.</pre></td><td>❌</td></tr><tr><td class="name">UseWindowBoundsForPip</td><td><pre> Safety switch to allow us to revert to the previous behavior of using the
  restored bounds for PiP windows, rather than the window bounds.  If this
- feature is enabled (the default), then we&#039;ll use the window bounds.</pre></td><td>✅</td></tr><tr><td class="name">UseZstdForParkableStrings</td><td><pre> Use the zstd compression algorithm for ParkableString compression.</pre></td><td>✅</td></tr><tr><td class="name">V8VmFuture</td><td><pre> Enables future V8 VM features</pre></td><td>❌</td></tr><tr><td class="name">VaapiEarlyPPSParsingForCENCv1</td><td><pre> Ensures that the VAAPI context has been created before performing encrypted
+ feature is enabled (the default), then we&#039;ll use the window bounds.</pre></td><td>✅</td></tr><tr><td class="name">UseZstdForParkableStrings</td><td><pre> Use the zstd compression algorithm for ParkableString compression.</pre></td><td>✅</td></tr><tr><td class="name">V8IdleCodeCacheProduction</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">V8VmFuture</td><td><pre> Enables future V8 VM features</pre></td><td>❌</td></tr><tr><td class="name">VaapiEarlyPPSParsingForCENCv1</td><td><pre> Ensures that the VAAPI context has been created before performing encrypted
  slice header parsing on ChromeOS VAAPI systems.
  TODO(b/520117896): remove the feature when a workaround can be found in the
  H264VaapiDecoderDelegate.</pre></td><td>❌</td></tr><tr><td class="name">VaapiLowPowerEncoderGen9x</td><td><pre> Enable VA-API hardware low power encoder for all codecs on intel Gen9x gpu.</pre></td><td>✅</td></tr><tr><td class="name">VaapiOnNvidiaGPUs</td><td><pre> NVIDIA VA-API drivers do not support Chromium and can sometimes cause
@@ -1084,7 +1092,7 @@
  <a href="https://issues.chromium.org/issues/483610021">https://issues.chromium.org/issues/483610021</a></pre></td><td>✅</td></tr><tr><td class="name">AnchorPositionAdjustmentWithoutOverflow</td><td><pre> Kill switch for <a href="https://crbug.com/415834974">https://crbug.com/415834974</a> which changes anchor
  positioning adjustments to occur even in cases where there is no
  scrollable overflow.</pre></td><td>✅</td></tr><tr><td class="name">AnchorPositionRelayoutOnScrollEnd</td><td><pre> <a href="https://crbug.com/543008837">https://crbug.com/543008837</a>: Ensure anchor-positioned elements are
- consistent with a full relayout once scrolling stops.</pre></td><td>✅</td></tr><tr><td class="name">AnimationEventAnimation</td><td><pre> <a href="https://chromestatus.com/feature/6046278267043840">https://chromestatus.com/feature/6046278267043840</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationProgressAPI</td><td><pre> <a href="https://chromestatus.com/feature/5083257285378048">https://chromestatus.com/feature/5083257285378048</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationRangeRejectRelativeLengths</td><td><pre> <a href="https://issues.chromium.org/issues/546237331">https://issues.chromium.org/issues/546237331</a></pre></td><td>❌</td></tr><tr><td class="name">AnimationTrigger</td><td><pre> <a href="https://drafts.csswg.org/web-animations-2/#triggers">https://drafts.csswg.org/web-animations-2/#triggers</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationWorklet</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AnnotationSpaceForMultiCol</td><td><pre> crbug.com/538260158</pre></td><td>✅</td></tr><tr><td class="name">AnonymousIframe</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AOMAriaRelationshipProperties</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AOMAriaRelationshipPropertiesAriaOwns</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AppearanceBase</td><td><pre> appearance:base for in-page form controls.
+ consistent with a full relayout once scrolling stops.</pre></td><td>✅</td></tr><tr><td class="name">AndroidDownloadableFontsMatching</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AnimationEventAnimation</td><td><pre> <a href="https://chromestatus.com/feature/6046278267043840">https://chromestatus.com/feature/6046278267043840</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationProgressAPI</td><td><pre> <a href="https://chromestatus.com/feature/5083257285378048">https://chromestatus.com/feature/5083257285378048</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationRangeRejectRelativeLengths</td><td><pre> <a href="https://issues.chromium.org/issues/546237331">https://issues.chromium.org/issues/546237331</a></pre></td><td>❌</td></tr><tr><td class="name">AnimationTrigger</td><td><pre> <a href="https://drafts.csswg.org/web-animations-2/#triggers">https://drafts.csswg.org/web-animations-2/#triggers</a></pre></td><td>✅</td></tr><tr><td class="name">AnimationWorklet</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AnnotationSpaceForMultiCol</td><td><pre> crbug.com/538260158</pre></td><td>✅</td></tr><tr><td class="name">AnonymousIframe</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AOMAriaRelationshipProperties</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AOMAriaRelationshipPropertiesAriaOwns</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AppearanceBase</td><td><pre> appearance:base for in-page form controls.
  <a href="https://drafts.csswg.org/css-forms-1/">https://drafts.csswg.org/css-forms-1/</a>
  <a href="https://issues.chromium.org/issues/450139531">https://issues.chromium.org/issues/450139531</a>
  <a href="https://chromestatus.com/feature/5104958101913600">https://chromestatus.com/feature/5104958101913600</a></pre></td><td>❌</td></tr><tr><td class="name">AppearanceDisplayAdjustmentForWidgetsOnly</td><td><pre> Restricts the <code>display</code> adjustment in LayoutTheme::AdjustStyle() to
@@ -1112,7 +1120,11 @@
  the logical (DOM/memory) order.
  Requires BidiCaretAffinity to be enabled for correct caret
  rendering at bidi boundaries.</pre></td><td>❌</td></tr><tr><td class="name">BlinkExtensionWebView</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BlinkExtensionWebViewMediaIntegrity</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BlinkGeometryMapperViewportFastPath</td><td><pre> Whether MapToVisualRectInAncestorSpace() with a null ancestor can
- use the geometry mapper fast path.</pre></td><td>✅</td></tr><tr><td class="name">BlinkLifecycleScriptForbidden</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BlinkRuntimeCallStats</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BlobBytes</td><td><pre> <a href="https://chromestatus.com/feature/4830298126417920">https://chromestatus.com/feature/4830298126417920</a></pre></td><td>✅</td></tr><tr><td class="name">BlockingFocusWithoutUserActivation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">BlockSelectPopupUnfocusedWindow</td><td><pre> Prevents the popup document for the select element from being opened
+ use the geometry mapper fast path.</pre></td><td>✅</td></tr><tr><td class="name">BlinkLifecycleScriptForbidden</td><td><pre> Kill switch for <a href="https://crbug.com/594315946">https://crbug.com/594315946</a> and <a href="https://crbug.com/40055486">https://crbug.com/40055486</a>.</pre></td><td>✅</td></tr><tr><td class="name">BlinkRuntimeCallStats</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">BlobBytes</td><td><pre> <a href="https://chromestatus.com/feature/4830298126417920">https://chromestatus.com/feature/4830298126417920</a></pre></td><td>✅</td></tr><tr><td class="name">BlockDanglingMarkupInRemoteAndNewWindow</td><td><pre> Killswitch for blocking dangling-markup HTTP(S) URLs in
+ RemoteFrame::Navigate() and CreateNewWindow(), and moving the existing
+ check earlier in FrameLoader::StartNavigation().
+ See <a href="https://crbug.com/574905103">https://crbug.com/574905103</a>. Enabled in M161, can be removed in
+ M164.</pre></td><td>✅</td></tr><tr><td class="name">BlockingFocusWithoutUserActivation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">BlockSelectPopupUnfocusedWindow</td><td><pre> Prevents the popup document for the select element from being opened
  if the corresponding OS window is not focused. Enabled in M147, can be
  removed in M150.</pre></td><td>✅</td></tr><tr><td class="name">BorderShapeRenderingAdjustments</td><td><pre> Kill switch for CSSWG border-shape rendering adjustments (backdrop-filter
  bounds, border-style strokes, background-clip areas, overflow,
@@ -1128,7 +1140,8 @@
  parsing. Performs double parsing on every Cache-Control header to
  measure behavioral differences. Can be disabled as a kill switch if
  performance issues arise.
- <a href="https://crbug.com/42050325">https://crbug.com/42050325</a></pre></td><td>❌</td></tr><tr><td class="name">CacheStorageCodeCacheHint</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">CacheStyleAdjuster</td><td><pre> For emergency flag flips in case we discover bad bugs.</pre></td><td>✅</td></tr><tr><td class="name">CameraAndMicrophoneElements</td><td><pre> Enables the &lt;camera&gt; and &lt;microphone&gt; HTML elements, allowing sites to
+ <a href="https://crbug.com/42050325">https://crbug.com/42050325</a></pre></td><td>❌</td></tr><tr><td class="name">CacheScrollbarMaximum</td><td><pre> Kill switch for caching the maximum scroll offset on Scrollbar.
+ <a href="https://crbug.com/593694731">https://crbug.com/593694731</a></pre></td><td>✅</td></tr><tr><td class="name">CacheStorageCodeCacheHint</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">CacheStyleAdjuster</td><td><pre> For emergency flag flips in case we discover bad bugs.</pre></td><td>✅</td></tr><tr><td class="name">CameraAndMicrophoneElements</td><td><pre> Enables the &lt;camera&gt; and &lt;microphone&gt; HTML elements, allowing sites to
  embed camera and microphone permission request controls directly in the page.
  <a href="https://chromestatus.com/feature/5153829504024576">https://chromestatus.com/feature/5153829504024576</a></pre></td><td>✅</td></tr><tr><td class="name">Canvas2dCanvasFilter</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">Canvas2dDeferredFlush</td><td><pre> When enabled, avoids eagerly flushing raster draw ops in FinalizeFrame
  for composited 2D canvases, deferring the flush to
@@ -1181,7 +1194,11 @@
  or focusout events.
  This was added in M147 and can be removed after M149.
  <a href="https://issues.chromium.org/issues/454668198">https://issues.chromium.org/issues/454668198</a>
- <a href="https://issues.chromium.org/issues/457465869">https://issues.chromium.org/issues/457465869</a></pre></td><td>✅</td></tr><tr><td class="name">ClearTargetOnlyIfInShadowTree</td><td><pre> Determine clearing of target and relatedTarget by checking
+ <a href="https://issues.chromium.org/issues/457465869">https://issues.chromium.org/issues/457465869</a></pre></td><td>✅</td></tr><tr><td class="name">ClearMousePositionOnTouchHover</td><td><pre> Killswitch for clearing the cached mouse position when a touch gesture
+ updates hover state, so subsequent layout changes or scrolls do not
+ revert hover back to stale mouse coordinates.
+ <a href="https://crbug.com/368256331">https://crbug.com/368256331</a>
+ <a href="https://crbug.com/593343270">https://crbug.com/593343270</a></pre></td><td>✅</td></tr><tr><td class="name">ClearTargetOnlyIfInShadowTree</td><td><pre> Determine clearing of target and relatedTarget by checking
  if the top node is in shadow tree.
  This was added in M142 and can be removed after M144.
  <a href="https://issues.chromium.org/issues/373655918">https://issues.chromium.org/issues/373655918</a>
@@ -1430,7 +1447,8 @@
  See <a href="https://crbug.com/40943926">https://crbug.com/40943926</a> and
  <a href="https://html.spec.whatwg.org/multipage/dnd.html#security-risks-in-the-drag-and-drop-model">https://html.spec.whatwg.org/multipage/dnd.html#security-risks-in-the-drag-and-drop-model</a></pre></td><td>✅</td></tr><tr><td class="name">DumpForAbsentKeyframeSnapshots</td><td><pre> See: crrev.com/c/7874048
  Diagnostic flag to gather data for a case when compositable animations lack snapshots without a known reason.</pre></td><td>❌</td></tr><tr><td class="name">EditContextAssignmentAsPerSpec</td><td><pre> See <a href="https://crbug.com/443612843">https://crbug.com/443612843</a></pre></td><td>❌</td></tr><tr><td class="name">EditContextBeforeInputForIme</td><td><pre> Dispatch beforeinput for IME operations with an EditContext.
- See <a href="https://crbug.com/41489598">https://crbug.com/41489598</a></pre></td><td>✅</td></tr><tr><td class="name">EditContextBeforeInputForUndoRedo</td><td><pre> Dispatch beforeinput for undo/redo with an active EditContext.</pre></td><td>✅</td></tr><tr><td class="name">EditContextBoundsUpdateSchedulesFrame</td><td><pre> Schedule a main frame when EditContext.updateControlBounds() or
+ See <a href="https://crbug.com/41489598">https://crbug.com/41489598</a>
+ Temporarily disabled due to <a href="https://crbug.com/597485835">https://crbug.com/597485835</a>.</pre></td><td>❌</td></tr><tr><td class="name">EditContextBeforeInputForUndoRedo</td><td><pre> Dispatch beforeinput for undo/redo with an active EditContext.</pre></td><td>✅</td></tr><tr><td class="name">EditContextBoundsUpdateSchedulesFrame</td><td><pre> Schedule a main frame when EditContext.updateControlBounds() or
  updateSelectionBounds() changes the bounds of the active EditContext,
  so the new bounds are sent to the browser in TextInputStateChanged even
  when called from an async task that doesn&#039;t otherwise cause a frame.</pre></td><td>✅</td></tr><tr><td class="name">EditContextCodePointDeletion</td><td><pre> Support code point-based deletion calculations in
@@ -1837,14 +1855,22 @@
  ensure that this flag overrides the setting.</pre></td><td>❌</td></tr><tr><td class="name">PreferredAudioOutputDevices</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PrefersBoldText</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PrefersReducedData</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PrefetchAndPrerenderActivationBeacon</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PreloadLinkRelDataUrls</td><td><pre> Used to allow preloading data: URLs with link rel=preload.
  <a href="https://crbug.com/348442535">https://crbug.com/348442535</a></pre></td><td>✅</td></tr><tr><td class="name">PreloadScannerImprovements</td><td><pre> Kill switch for spec-compliant handling of HTML &lt;image&gt; and SVG/MathML
  foreign content in the HTML preload scanner. Ships in M155 and can be
- removed in M158. <a href="https://crbug.com/40728681">https://crbug.com/40728681</a></pre></td><td>✅</td></tr><tr><td class="name">Prerender2</td><td><pre> Used to allow chrome://flags to turn off prerendering. (Without using
+ removed in M158. <a href="https://crbug.com/40728681">https://crbug.com/40728681</a></pre></td><td>✅</td></tr><tr><td class="name">PrePaintRepeatedSvgRootChildren</td><td><pre> Kill switch for pre-painting the children of an SVG root that has
+ multiple fragments (e.g. inside a repeated table header). Lands in
+ M161 (may be merged earlier); the kill switch can be removed in M163.
+ <a href="https://crbug.com/584008898">https://crbug.com/584008898</a></pre></td><td>✅</td></tr><tr><td class="name">Prerender2</td><td><pre> Used to allow chrome://flags to turn off prerendering. (Without using
  the user-facing preloading settings page to turn off other
  preloading.) See <a href="https://crbug.com/1494471">https://crbug.com/1494471</a>.
 
  It also has some feature params defined throughout the codebase.</pre></td><td>✅</td></tr><tr><td class="name">Prerender2CrossOriginIframes</td><td><pre> Used to allow prerender cross-origin iframes with an opt-in response
  header.
  <a href="https://chromestatus.com/feature/5112398709129216">https://chromestatus.com/feature/5112398709129216</a>
- <a href="https://crbug.com/440387014">https://crbug.com/440387014</a></pre></td><td>✅</td></tr><tr><td class="name">PrerenderUntilScript</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">Presentation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PreserveSelectionAcrossNonEditableIsland</td><td><pre> When enabled, a range selection whose endpoint has no visible position
+ <a href="https://crbug.com/440387014">https://crbug.com/440387014</a></pre></td><td>✅</td></tr><tr><td class="name">PrerenderUntilScript</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">Presentation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PreserveScriptForbiddenInLifecycle</td><td><pre> When enabled, LocalFrameView lifecycle updates do not use
+ ScriptForbiddenScope::AllowUserAgentScript to override an outer
+ ScriptForbiddenScope, and isolated SVG document
+ lifecycle/setup/shutdown paths enter ScriptForbiddenScope.
+ Kill switch for <a href="https://crbug.com/595753124">https://crbug.com/595753124</a>.
+ Landed in M161, remove after M163.</pre></td><td>✅</td></tr><tr><td class="name">PreserveSelectionAcrossNonEditableIsland</td><td><pre> When enabled, a range selection whose endpoint has no visible position
  but is itself editable keeps its raw position during selection
  canonicalization instead of collapsing to a caret. This keeps
  cut/copy/delete working when a contenteditable=false element is the
@@ -1900,7 +1926,7 @@
  <a href="https://github.com/WICG/display-locking/blob/main/explainers/update-rendering.md">https://github.com/WICG/display-locking/blob/main/explainers/update-rendering.md</a></pre></td><td>❌</td></tr><tr><td class="name">ReplaceChildrenWithFragmentFastPath</td><td><pre> When enabled, avoids calling RemoveChildren() in
  ReplaceChildrenWithFragment() if the container is already empty.</pre></td><td>✅</td></tr><tr><td class="name">ReplaceCompositionActualInsertedLength</td><td><pre> <a href="https://crbug.com/567626030">https://crbug.com/567626030</a></pre></td><td>❌</td></tr><tr><td class="name">ReplacedNormalFlowStackingInlinePaint</td><td><pre> Kill switch for painting non-SVG replaced normal-flow stacking
  contexts inline with their siblings.
- This was set to experimental due to crbug.com/532229489.</pre></td><td>❌</td></tr><tr><td class="name">ReportFirstFrameTimeAsRenderTime</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ReportLayoutShiftRectsInCssPixels</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RequestIsReloadNavigation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RequireTrustedClickForDoubleClick</td><td><pre> Killswitch for skipping synthesized dblclick when the click event
+ This was set to experimental due to crbug.com/532229489.</pre></td><td>❌</td></tr><tr><td class="name">ReplacementFragmentAvoidUserAgentShadowTree</td><td><pre> <a href="https://crbug.com/593140829">https://crbug.com/593140829</a></pre></td><td>✅</td></tr><tr><td class="name">ReportFirstFrameTimeAsRenderTime</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">ReportLayoutShiftRectsInCssPixels</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RequestIsReloadNavigation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">RequireTrustedClickForDoubleClick</td><td><pre> Killswitch for skipping synthesized dblclick when the click event
  became untrusted during dispatch (e.g., via initUIEvent/initMouseEvent).
  crbug.com/596018532</pre></td><td>✅</td></tr><tr><td class="name">ResizeObserverUnroundedZoomAdjustedSizes</td><td><pre> Kill switch for <a href="https://crbug.com/575023846">https://crbug.com/575023846</a>. Divides ResizeObserver&#039;s
  CSS-pixel sizes by the zoom in float instead of truncating the result
@@ -1978,8 +2004,9 @@
  to arbitrary &lt;selectedcontent&gt; elements.
  <a href="https://github.com/openui/open-ui/issues/1063">https://github.com/openui/open-ui/issues/1063</a>
  <a href="https://github.com/whatwg/html/issues/12227">https://github.com/whatwg/html/issues/12227</a></pre></td><td>❌</td></tr><tr><td class="name">SelectedcontentMultiple</td><td><pre> Makes the &lt;selectedcontent&gt; element work in &lt;select multiple&gt; by
- cloning the contents for each option which is selected into the
- &lt;selectedcontent&gt; element.
+ cloning every option of the select into the &lt;selectedcontent&gt;
+ element, where the clones of options which aren&#039;t selected are hidden
+ by the UA stylesheet.
  <a href="https://issues.chromium.org/issues/483769482">https://issues.chromium.org/issues/483769482</a></pre></td><td>❌</td></tr><tr><td class="name">SelectedcontentOmitScriptsAndFrames</td><td><pre> When cloning an option into a &lt;selectedcontent&gt; element, removes
  script, SVG script, frame, iframe, embed, and object elements from
  the cloned content, including in shadow trees.
@@ -2003,7 +2030,10 @@
  plaintext) instead of the enclosing block&#039;s CSS direction for left and
  right line-boundary movement and extension.
  See <a href="https://crbug.com/590772371">https://crbug.com/590772371</a></pre></td><td>✅</td></tr><tr><td class="name">SelectionLineSkipPseudoElement</td><td><pre> Skip pseudo-element inline leaves in AbstractLineBox::PositionForPoint.
- See <a href="https://crbug.com/589812279">https://crbug.com/589812279</a></pre></td><td>✅</td></tr><tr><td class="name">SelectionRemoveRangeNotFoundError</td><td><pre> <a href="https://issues.chromium.org/issues/40502558">https://issues.chromium.org/issues/40502558</a></pre></td><td>✅</td></tr><tr><td class="name">SelectionSetBaseAndExtentNonNullNode</td><td><pre> <a href="https://issues.chromium.org/issues/40502558">https://issues.chromium.org/issues/40502558</a></pre></td><td>❌</td></tr><tr><td class="name">SelectionSkipPseudoElement</td><td><pre> <a href="https://crbug.com/591919003">https://crbug.com/591919003</a></pre></td><td>✅</td></tr><tr><td class="name">SelectivePermissionsIntervention</td><td><pre> See <a href="https://chromestatus.com/feature/4811835974615040">https://chromestatus.com/feature/4811835974615040</a></pre></td><td>✅</td></tr><tr><td class="name">SelectLabelClickOpensPicker</td><td><pre> Opens the &lt;select&gt; picker when clicking an associated &lt;label&gt; element.
+ See <a href="https://crbug.com/589812279">https://crbug.com/589812279</a></pre></td><td>✅</td></tr><tr><td class="name">SelectionRemoveRangeNotFoundError</td><td><pre> <a href="https://issues.chromium.org/issues/40502558">https://issues.chromium.org/issues/40502558</a></pre></td><td>✅</td></tr><tr><td class="name">SelectionSetBaseAndExtentNonNullNode</td><td><pre> <a href="https://issues.chromium.org/issues/40502558">https://issues.chromium.org/issues/40502558</a></pre></td><td>❌</td></tr><tr><td class="name">SelectionSkipPseudoElement</td><td><pre> <a href="https://crbug.com/591919003">https://crbug.com/591919003</a></pre></td><td>✅</td></tr><tr><td class="name">SelectiveKeyframesRuleInvalidation</td><td><pre> If enabled, adding or removing @keyframes rules only invalidates CSS
+ animations whose animation-name matches a changed @keyframes rule,
+ instead of every animation in the affected tree scope.
+ <a href="https://crbug.com/594590734">https://crbug.com/594590734</a></pre></td><td>❌</td></tr><tr><td class="name">SelectivePermissionsIntervention</td><td><pre> See <a href="https://chromestatus.com/feature/4811835974615040">https://chromestatus.com/feature/4811835974615040</a></pre></td><td>✅</td></tr><tr><td class="name">SelectLabelClickOpensPicker</td><td><pre> Opens the &lt;select&gt; picker when clicking an associated &lt;label&gt; element.
  <a href="https://issues.chromium.org/issues/565410880">https://issues.chromium.org/issues/565410880</a>
  Enabled in M157 and can be removed in M160.</pre></td><td>✅</td></tr><tr><td class="name">SelectPopupBackground</td><td><pre> This sets the background-color of the body inside of the
  appearance:auto select popup for windows/linux to Canvas to avoid a
@@ -2116,7 +2146,7 @@
  2D affine matrix.
  <a href="https://issues.chromium.org/41310059">https://issues.chromium.org/41310059</a></pre></td><td>❌</td></tr><tr><td class="name">SVGEmbeddedAsReplacedElement</td><td><pre> Treat SVG documents in &lt;object&gt;/&lt;embed&gt; as replaced elements
  <a href="https://issues.chromium.org/41302806">https://issues.chromium.org/41302806</a></pre></td><td>❌</td></tr><tr><td class="name">SvgEmptyBBoxForNonRendered</td><td><pre> getBBox() returns the empty rect for shapes that are not rendered,
- i.e. zero/negative geometry or a non-rendered ancestor.</pre></td><td>✅</td></tr><tr><td class="name">SvgEnableTextDecorationCssStyling</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFallBackToContainerSize</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFeImageEXIFOrientation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFeImageSkipHiddenContainerViewportDependence</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFilterPaintsForHiddenContent</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgHyperlinkElementUtils</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgIgnoreNegativeEllipseRadii</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageAnimationReset</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageDeferRelease</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageDeferShutdown</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageNonUniformScalingFix</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageStripFragmentDirective</td><td><pre> Kill switch for stripping &quot;:~:&quot; fragment directives during SVG image
+ i.e. zero/negative geometry or a non-rendered ancestor.</pre></td><td>✅</td></tr><tr><td class="name">SvgEnableTextDecorationCssStyling</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFallBackToContainerSize</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFeImageEXIFOrientation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFeImageSkipHiddenContainerViewportDependence</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgFilterPaintsForHiddenContent</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgHyperlinkElementUtils</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgImageAnimationReset</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageDeferRelease</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageDeferShutdown</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageNonUniformScalingFix</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgImageStripFragmentDirective</td><td><pre> Kill switch for stripping &quot;:~:&quot; fragment directives during SVG image
  view lookup.</pre></td><td>✅</td></tr><tr><td class="name">SvgIncrementalStyle</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgInlineRootPixelSnappingScaleAdjustment</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgInstanceSyncOptimization</td><td><pre> When enabled, short-circuits shadow instance synchronization when SVG
  elements cannot have instances (no rare data).</pre></td><td>✅</td></tr><tr><td class="name">SvgLengthNegativeValueHandling</td><td><pre> Reject negative SVGLengths earlier when parsing.</pre></td><td>✅</td></tr><tr><td class="name">SvgLengthResolveUnparsedValue</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgNaturalSizeOnlyAbsoluteNumeric</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgNewZoom</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgOverflowAutoClipsViewport</td><td><pre> Kill switch for clipping nested SVG viewports with <code>overflow: auto</code>.
  <a href="https://crbug.com/491070386">https://crbug.com/491070386</a></pre></td><td>✅</td></tr><tr><td class="name">SvgPathArcFlagZeroThreshold</td><td><pre> Interpolate SVG path arc flags per SVG 2: any interpolated value &gt; 0 is
@@ -2124,7 +2154,7 @@
  <a href="https://issues.chromium.org/40441025">https://issues.chromium.org/40441025</a></pre></td><td>❌</td></tr><tr><td class="name">SvgPathLengthCssProperty</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgResourceSubtreePreventSvgFilterPaint</td><td><pre> Kill switch for skipping restricted embedded content (cross-origin
  frames, remote frames, and plugins) when painting an SVG resource
  subtree (e.g., &lt;feImage&gt; element references).</pre></td><td>✅</td></tr><tr><td class="name">SvgScriptFragmentAlreadyStarted</td><td><pre> Kill switch for marking fragment-parsed SVG &lt;script&gt; elements
- &quot;already started&quot; so they stay inert when cloned. crbug.com/538197148</pre></td><td>✅</td></tr><tr><td class="name">SvgSizingWithPreserveAspectRatioNone</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SvgSupportMediaFragments</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SVGTextPathSideAttribute</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgTextPositioningGraphemeClusters</td><td><pre> Kill switch for treating a code point that extends the previous
+ &quot;already started&quot; so they stay inert when cloned. crbug.com/538197148</pre></td><td>✅</td></tr><tr><td class="name">SvgSizingWithPreserveAspectRatioNone</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgSupportMediaFragments</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">SVGTextPathSideAttribute</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">SvgTextPositioningGraphemeClusters</td><td><pre> Kill switch for treating a code point that extends the previous
  typographic character as non-addressable when consuming x/y/dx/dy/
  rotate lists. crbug.com/41007184</pre></td><td>✅</td></tr><tr><td class="name">SvgUseInstanceAnimations</td><td><pre> Instance SMIL animation elements (animate, animateTransform,
  animateMotion, set) into the &#039;use&#039; element shadow tree, instead of
@@ -2173,7 +2203,9 @@
  interruption, or scrollable-area disposal.</pre></td><td>✅</td></tr><tr><td class="name">TouchTextEditingRedesign</td><td><pre> Set to reflect the kTouchTextEditingRedesign feature.</pre></td><td>❌</td></tr><tr><td class="name">TrackAnimatedSources</td><td><pre> If enabled and opted-in per property, style tracks the animating
  element(s) that each property&#039;s computed value is derived from.
  Used when deciding which animations can run on the compositor.</pre></td><td>❌</td></tr><tr><td class="name">TrackAnimatedSourcesForInheritedProperties</td><td><pre> Also tracks properties that inherit-by-default, such as <code>color</code>.
- On a separate flag to collect data on runtime performance impact.</pre></td><td>❌</td></tr><tr><td class="name">TransferableRTCDataChannel</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">TranslateService</td><td><pre> This is conditionally set if the platform supports translation.</pre></td><td>❌</td></tr><tr><td class="name">TranslationAPI</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">TranslationAPIForWorkers</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">TreatMhtmlInitialDocumentLoadsAsCrossDocument</td><td><pre> When enabled, treats the initial navigation to about:blank#fragment in
+ On a separate flag to collect data on runtime performance impact.</pre></td><td>❌</td></tr><tr><td class="name">TrackTransformAnimationAxisAlignmentInStyle</td><td><pre> Tracks whether active transform animations preserve 2D axis alignment
+ in ComputedStyle so mid-flight keyframe/animation updates trigger a
+ paint-property update before compositing.</pre></td><td>✅</td></tr><tr><td class="name">TransferableRTCDataChannel</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">TranslateService</td><td><pre> This is conditionally set if the platform supports translation.</pre></td><td>❌</td></tr><tr><td class="name">TranslationAPI</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">TranslationAPIForWorkers</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">TreatMhtmlInitialDocumentLoadsAsCrossDocument</td><td><pre> When enabled, treats the initial navigation to about:blank#fragment in
  an MHTML document as a cross-document navigation.
 
  Although it appears to be a same-document fragment navigation, MHTML
@@ -2856,6 +2888,7 @@
             "id": "",
             "pack": ""
         },
+        "third_party_agents_enabled": "",
         "ui": {
             "developer_mode": ""
         },
@@ -3951,6 +3984,7 @@
         "pseudo_low_entropy_source": "",
         "reporting_enabled": "",
         "reset_metrics_ids": "",
+        "reset_ukm_client_id": "",
         "session_id": "",
         "stability": {
             "browser_last_live_timestamp": "",
@@ -4150,7 +4184,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-        <strong>Updated</strong>: 2026-12-15. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
+        <strong>Updated</strong>: 2026-12-16. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
       </p>
     </div>
   </footer>
