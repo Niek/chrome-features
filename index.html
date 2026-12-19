@@ -1060,7 +1060,11 @@
  - &quot;lock&quot; does not match &quot;unlock&quot;.
  Exact matching still occurs when this is disabled, provided
  AIPageContentLabelRemoveRedundant is enabled.</pre></td><td>❌</td></tr><tr><td class="name">AIPageContentOuterBoxMapToAncestorSpace</td><td><pre> Use MapToVisualRectInAncestorSpace for outer bounding boxes, for
- math consistent with visual bounding boxes.</pre></td><td>✅</td></tr><tr><td class="name">AIPageContentPaidContentAnnotation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AIPageContentRequirePrePaintCleanForGeometryMapper</td><td><pre> Require PrePaint to have run before setting
+ math consistent with visual bounding boxes.</pre></td><td>✅</td></tr><tr><td class="name">AIPageContentPaidContentAnnotation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">AIPageContentPreserveRenderedWhitespace</td><td><pre> Emit collapsed/rendered inline text (including rendered inter-element
+ spaces and &lt;br&gt; newlines) instead of skipping
+ IsAllCollapsibleWhitespace() and emitting uncollapsed TransformedText().
+ Killswitch for <a href="https://crbug.com/430110231">https://crbug.com/430110231</a>. Landed in M162, remove
+ after M163.</pre></td><td>✅</td></tr><tr><td class="name">AIPageContentRequirePrePaintCleanForGeometryMapper</td><td><pre> Require PrePaint to have run before setting
  VisualRectFlag::kUseGeometryMapper in AIPageContentAgent.
  Killswitch for <a href="https://crbug.com/593895757">https://crbug.com/593895757</a>. Landed in M161, remove
  after M162.</pre></td><td>✅</td></tr><tr><td class="name">AIPageContentSkipContentVisibilityAuto</td><td><pre> Do not force content-visibility: auto display locks during AIPageContent
@@ -1353,10 +1357,7 @@
  CSSWG resolution on tree-scoped references.</pre></td><td>❌</td></tr><tr><td class="name">CSSURLRequestModifiers</td><td><pre> CSS URL request modifiers: cross-origin(), integrity(),
  referrer-policy() inside url() functions.
 
- <a href="https://drafts.csswg.org/css-values-5/#request-url-modifiers">https://drafts.csswg.org/css-values-5/#request-url-modifiers</a></pre></td><td>✅</td></tr><tr><td class="name">CSSUserSelectContain</td><td><pre> Support for <code>user-select:contain</code>.</pre></td><td>❌</td></tr><tr><td class="name">CSSUserValidAndUserInvalidForRadio</td><td><pre> <a href="https://crbug.com/488305665">https://crbug.com/488305665</a>: Support :user-valid/:user-invalid for radio buttons.
- This lands in M147, and the flag can be removed in M149.
-
- <a href="https://drafts.csswg.org/selectors-4/#user-valid-pseudo">https://drafts.csswg.org/selectors-4/#user-valid-pseudo</a></pre></td><td>✅</td></tr><tr><td class="name">CSSVideoDynamicRangeMediaQueries</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">CSSViewTransitionAutoName</td><td><pre> <a href="https://chromestatus.com/feature/4850737974345728">https://chromestatus.com/feature/4850737974345728</a></pre></td><td>❌</td></tr><tr><td class="name">CSSWindowDrag</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">CSSZoomAnimation</td><td><pre> CSSWG resolution to make the <code>zoom</code> property continuously
+ <a href="https://drafts.csswg.org/css-values-5/#request-url-modifiers">https://drafts.csswg.org/css-values-5/#request-url-modifiers</a></pre></td><td>✅</td></tr><tr><td class="name">CSSUserSelectContain</td><td><pre> Support for <code>user-select:contain</code>.</pre></td><td>❌</td></tr><tr><td class="name">CSSVideoDynamicRangeMediaQueries</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">CSSViewTransitionAutoName</td><td><pre> <a href="https://chromestatus.com/feature/4850737974345728">https://chromestatus.com/feature/4850737974345728</a></pre></td><td>❌</td></tr><tr><td class="name">CSSWindowDrag</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">CSSZoomAnimation</td><td><pre> CSSWG resolution to make the <code>zoom</code> property continuously
  interpolatable. <a href="https://github.com/w3c/csswg-drafts/issues/10872">https://github.com/w3c/csswg-drafts/issues/10872</a>
  Ship in M150, should be removed in M152.
  ChromeStatus: <a href="https://chromestatus.com/feature/5183671737909248">https://chromestatus.com/feature/5183671737909248</a></pre></td><td>✅</td></tr><tr><td class="name">CulledInlineDescendantsTraversal</td><td><pre> Switches descendants cursors to LayoutObject traversal for culled
@@ -1590,7 +1591,13 @@
  feature of the interest invokers feature.
  <a href="https://open-ui.org/components/interest-invokers.explainer/">https://open-ui.org/components/interest-invokers.explainer/</a></pre></td><td>❌</td></tr><tr><td class="name">HTMLLinkElementAttributeValueChanges</td><td><pre> Prevents the HTMLLinkElement processing model from being invoked when
  attributes are processed but their value doesn&#039;t change. See
- <a href="https://crbug.com/41436016">https://crbug.com/41436016</a>.</pre></td><td>✅</td></tr><tr><td class="name">HTMLParserFramesetOkSpaceOnly</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HTMLParserOptimizeRenderBlockingParsing</td><td><pre> Feature flag for optimizing HTML parser yielding when the document is
+ <a href="https://crbug.com/41436016">https://crbug.com/41436016</a>.</pre></td><td>✅</td></tr><tr><td class="name">HTMLParserAttrCache</td><td><pre> Uses a parser-scoped direct-mapped cache for repeated attribute values
+ (17..64 chars) and unknown attribute QualifiedNames in AtomicHTMLToken.
+ <a href="https://crbug.com/592597065">https://crbug.com/592597065</a></pre></td><td>❌</td></tr><tr><td class="name">HTMLParserBuiltinElementFastPath</td><td><pre> Dispatches built-in HTML tags via a tag-indexed constructor table and
+ skips custom-element lookups on built-in tags without <code>is</code>.
+ <a href="https://crbug.com/592597065">https://crbug.com/592597065</a></pre></td><td>❌</td></tr><tr><td class="name">HTMLParserFastElementInsert</td><td><pre> Skips copying token attributes onto HTMLStackItem for non-formatting
+ tags and omits v8::TryCatch in CEReactionsScope on parser DOM inserts.
+ <a href="https://crbug.com/592597065">https://crbug.com/592597065</a></pre></td><td>❌</td></tr><tr><td class="name">HTMLParserFramesetOkSpaceOnly</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HTMLParserOptimizeRenderBlockingParsing</td><td><pre> Feature flag for optimizing HTML parser yielding when the document is
  render-blocked only on document parsing (e.g. &lt;link rel=&quot;expect&quot;&gt;).
  <a href="https://crbug.com/40278624">https://crbug.com/40278624</a></pre></td><td>❌</td></tr><tr><td class="name">HTMLParserSearchIsSpecialElement</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HTMLParserTrackOpenElements</td><td><pre> Kill switch for marking parser-open elements as parsing children before
  DOM insertion and updating that state across open-element stack pushes
@@ -1757,8 +1764,7 @@
  Any potential behavioral changes excepting bugfixes from the V2 implementation (including
  changes to when the histogram is reported, like early-outs in Animation::PreCommit) are behind
  this flag, for safety and consistent reporting on the V1 enum while it is still supported.</pre></td><td>❌</td></tr><tr><td class="name">NewAnimationDispositionReporting</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">NewHTMLSettingMethods</td><td><pre> <a href="https://chromestatus.com/feature/5054329641893888">https://chromestatus.com/feature/5054329641893888</a>
- streamHTML, appendHTML, etc.</pre></td><td>✅</td></tr><tr><td class="name">NodeIteratorRemovalFix</td><td><pre> Kill switch for the NodeIterator position fix after subtree removal.
- <a href="https://crbug.com/532607274">https://crbug.com/532607274</a></pre></td><td>✅</td></tr><tr><td class="name">NoExtendSelectionToUserSelectNoneOutOfFlow</td><td><pre> Fix for <a href="https://crbug.com/482862753">https://crbug.com/482862753</a></pre></td><td>✅</td></tr><tr><td class="name">NoExtendSelectionToUserSelectNoneOutOfFlowUnlessEditable</td><td><pre> Fix for <a href="https://crbug.com/522844903">https://crbug.com/522844903</a>, a regression from
+ streamHTML, appendHTML, etc.</pre></td><td>✅</td></tr><tr><td class="name">NoExtendSelectionToUserSelectNoneOutOfFlow</td><td><pre> Fix for <a href="https://crbug.com/482862753">https://crbug.com/482862753</a></pre></td><td>✅</td></tr><tr><td class="name">NoExtendSelectionToUserSelectNoneOutOfFlowUnlessEditable</td><td><pre> Fix for <a href="https://crbug.com/522844903">https://crbug.com/522844903</a>, a regression from
  crrev.com/c/7617189. Gated behind its own flag rather than
  changing NoExtendSelectionToUserSelectNoneOutOfFlow&#039;s behavior.</pre></td><td>✅</td></tr><tr><td class="name">NoFontAntialiasing</td><td><pre> This turns off all font antialiasing for tests unless it is
  explicitly required and enabled using the
@@ -1829,7 +1835,9 @@
  Timing, attributed to the originating element. See
  <a href="https://github.com/w3c/element-timing/issues/74">https://github.com/w3c/element-timing/issues/74</a>.</pre></td><td>❌</td></tr><tr><td class="name">PaintUnderInvalidationChecking</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PartitionVisitedLinkDatabaseWithSelfLinks</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PasswordReveal</td><td><pre> This is to add an option to enable the Reveal button on password inputs while waiting ::reveal gets standardized.</pre></td><td>❌</td></tr><tr><td class="name">PasteMultilineTextIntoTableCellAsBlocks</td><td><pre> Pastes multi-line plain text into a table cell as block elements
  instead of cloning the cell. <a href="https://crbug.com/41170588">https://crbug.com/41170588</a></pre></td><td>✅</td></tr><tr><td class="name">PaymentApp</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PaymentHandlerStaticCustomSize</td><td><pre> Lets a payment app set the size of its Payment Handler window through
- the <code>preferredSize</code> option of PaymentRequestEvent.openWindow().</pre></td><td>❌</td></tr><tr><td class="name">PaymentLinkDetection</td><td><pre> <a href="https://chromestatus.com/feature/5198846820352000">https://chromestatus.com/feature/5198846820352000</a></pre></td><td>✅</td></tr><tr><td class="name">PaymentMethodChangeEvent</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PaymentRequest</td><td><pre> PaymentRequest is enabled by default on Android</pre></td><td>❌</td></tr><tr><td class="name">PaymentRequestNonFullyActiveDocumentCheckInvalidStateError</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PerformanceManagerInstrumentation</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PerformanceMarkCustomUserTimingFromSubframe</td><td><pre> Sends custom user timing events in subframes to the browser process.
+ the <code>preferredSize</code> option of PaymentRequestEvent.openWindow().</pre></td><td>❌</td></tr><tr><td class="name">PaymentLinkDetection</td><td><pre> <a href="https://chromestatus.com/feature/5198846820352000">https://chromestatus.com/feature/5198846820352000</a></pre></td><td>✅</td></tr><tr><td class="name">PaymentMethodChangeEvent</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PaymentRequest</td><td><pre> PaymentRequest is enabled by default on Android</pre></td><td>❌</td></tr><tr><td class="name">PaymentRequestNonFullyActiveDocumentCheckInvalidStateError</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PaymentRequestRejectPostCompleteCalls</td><td><pre> Killswitch for rejecting Mojo calls received after
+ PaymentRequest::Complete() and rejecting canMakePayment() /
+ hasEnrolledInstrument() in Blink once a PaymentResponse is delivered.</pre></td><td>✅</td></tr><tr><td class="name">PerformanceManagerInstrumentation</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PerformanceMarkCustomUserTimingFromSubframe</td><td><pre> Sends custom user timing events in subframes to the browser process.
  crbug.com/467177770 for more details.</pre></td><td>❌</td></tr><tr><td class="name">PerformanceMarkFeatureUsage</td><td><pre> Enables performance.mark(&#039;mark_feature_usage&#039;): crbug.com/1517170</pre></td><td>❌</td></tr><tr><td class="name">PeriodicBackgroundSync</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">PerMethodCanMakePaymentQuota</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PermissionsPolicyAPI</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PermissionsPolicyForDedicatedWorkers</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PermissionsPolicyForSharedWorkers</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PermissionsPolicyForWorkers</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PermissionsRequestRevoke</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">PersistentWidgetAPI</td><td><pre> Enables the &lt;persistentwidget&gt; element, which is like an &lt;iframe&gt; but
  can stay alive without reloading when its opener/embedder navigates
  from one same-origin document to another.
@@ -1981,7 +1989,9 @@
  Tracking bug: crbug.com/356601280</pre></td><td>✅</td></tr><tr><td class="name">SanitizerJavascriptURLs</td><td><pre> Spec: <a href="https://github.com/whatwg/html/pull/12898">https://github.com/whatwg/html/pull/12898</a>
  Tracking bug: crbug.com/567285527</pre></td><td>✅</td></tr><tr><td class="name">SanitizeWorkerErrorPropagation</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ScopedViewTransitionSizeContainment</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ScoreLineBreakerAbort</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ScoreLineBreakerUnconsumedLeadingFloats</td><td><pre> Stops score line breaking and clears cached lines when leading floats
  remain unconsumed or cannot be preserved across lines.</pre></td><td>✅</td></tr><tr><td class="name">ScreenDetailedHdrHeadroom</td><td><pre> <a href="https://github.com/w3c/window-management/issues/149">https://github.com/w3c/window-management/issues/149</a></pre></td><td>❌</td></tr><tr><td class="name">ScriptedSpeechRecognition</td><td><pre> WebSpeech API with both speech recognition and synthesis functionality
- is not fully enabled on all platforms.</pre></td><td>✅</td></tr><tr><td class="name">ScriptedSpeechSynthesis</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ScrollAnchorSerializationUseParentForTextNode</td><td><pre> Use parent element for text node to compute relative offset when
+ is not fully enabled on all platforms.</pre></td><td>✅</td></tr><tr><td class="name">ScriptedSpeechSynthesis</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ScrollableAreaNoPreFinalizerDispose</td><td><pre> Kill switch for removing Dispose() from PaintLayerScrollableArea&#039;s
+ pre-finalizer and CHECKing has_been<em>disposed</em> instead.
+ <a href="https://crbug.com/592693268">https://crbug.com/592693268</a></pre></td><td>✅</td></tr><tr><td class="name">ScrollAnchorSerializationUseParentForTextNode</td><td><pre> Use parent element for text node to compute relative offset when
  serializing scroll anchor to ensure consistency with
  ComputeUniqueSelector()</pre></td><td>✅</td></tr><tr><td class="name">ScrollAxisLock</td><td><pre> <a href="https://crbug.com/479472367">https://crbug.com/479472367</a></pre></td><td>✅</td></tr><tr><td class="name">ScrollbarColor</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ScrollbarGutterBugFix</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ScrollbarWidth</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ScrollIntoViewAlignAuto</td><td><pre> <a href="https://github.com/w3c/csswg-drafts/issues/9576">https://github.com/w3c/csswg-drafts/issues/9576</a></pre></td><td>❌</td></tr><tr><td class="name">ScrollIntoViewNearest</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">ScrollIntoViewNoInitialFocusNavigationStartingPoint</td><td><pre> Prevents scrollIntoView() from creating the initial sequential focus
  navigation starting point before one has been established.
@@ -3328,6 +3338,7 @@
         "on_device_encryption_state_password_last_reported_bucket": "",
         "on_device_encryption_state_password_last_reporting_time": "",
         "password_change_with_private_inference_notice_agreement": "",
+        "password_manager_blocklist": "",
         "password_promo_cards_list": "",
         "password_sharing_enabled": "",
         "profile_store_backup_password_cleaning_last_timestamp": "",
@@ -3788,6 +3799,7 @@
         "BookmarkSignInPromoShownCount": "",
         "bound_session_credentials_enabled": "",
         "google_web_account_alignment": {
+            "last_recorded_time": "",
             "unparameterized_active_days_bitmask": "",
             "unparameterized_last_active_day": ""
         },
@@ -4197,7 +4209,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-        <strong>Updated</strong>: 2026-12-18. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
+        <strong>Updated</strong>: 2026-12-19. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
       </p>
     </div>
   </footer>
