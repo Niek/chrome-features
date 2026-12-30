@@ -111,8 +111,7 @@
  linking to Google Wallet. Note that the processing of <code>pass_view_url</code>
  in Chrome sync happens unconditionally even if the feature is off.</pre></td><td>❌</td></tr><tr><td class="name">AutofillAiWalletShopping</td><td><pre> When enabled, orders and shipments from Google Wallet become available in
  Autofill for filling as read-only AutofillAi entities.
- TODO(crbug.com/542022094): Clean up when launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillAllowFillingModifiedInitialValues</td><td><pre> When enabled, autofill will fill not skip filling fields that had an initial
- value which was modified.</pre></td><td>✅</td></tr><tr><td class="name">AutofillAndroidDesktopKeyboardAccessoryRevamp</td><td><pre> If enabled, on Android desktop, the Autofill keyboard accessory will have a
+ TODO(crbug.com/542022094): Clean up when launched.</pre></td><td>❌</td></tr><tr><td class="name">AutofillAndroidDesktopKeyboardAccessoryRevamp</td><td><pre> If enabled, on Android desktop, the Autofill keyboard accessory will have a
  new behavior and design.
  TODO(crbug.com/438125774): Remove when launched.</pre></td><td>✅</td></tr><tr><td class="name">AutofillAndroidDesktopSuppressAccessoryOnEmpty</td><td><pre> If enabled, on Android desktop, Autofill keyboard accessory will be
  suppressed when there are no autofill suggestions.</pre></td><td>✅</td></tr><tr><td class="name">AutofillAndroidDisableSuggestionsOnJSFocus</td><td><pre> Controls whether user tap on an element is needed to show autofill
@@ -328,7 +327,7 @@
  TODO(crbug.com/547562303): Clean up once crrev.com/c/8256627 (unthrottled
  trigger source in TouchToFillAutofillDelegateAndroidImpl) has landed and
  rolled out.</pre></td><td>✅</td></tr><tr><td class="name">AutofillThrottleBruteForceProbing</td><td><pre> Mitigates side-channel brute-force probing of autofill data by rate-limiting
- AskForValuesToFill() invocations per RenderFrame via a token bucket.</pre></td><td>✅</td></tr><tr><td class="name">AutofillTrackSelectFieldEdits</td><td><pre> Enables tracking of user edits to &lt;select&gt; fields that were not autofilled.</pre></td><td>❌</td></tr><tr><td class="name">AutofillUKMExperimentalFields</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">AutofillUploadPerIframeStructuralSignatures</td><td><pre> Controls whether structural form signatures are uploaded for subforms and
+ AskForValuesToFill() invocations per RenderFrame via a token bucket.</pre></td><td>✅</td></tr><tr><td class="name">AutofillTrackSelectFieldEdits</td><td><pre> Enables tracking of user edits to &lt;select&gt; fields that were not autofilled.</pre></td><td>❌</td></tr><tr><td class="name">AutofillUploadPerIframeStructuralSignatures</td><td><pre> Controls whether structural form signatures are uploaded for subforms and
  whether uploads are marked with <code>is_subform</code>.</pre></td><td>❌</td></tr><tr><td class="name">AutofillUseCOAddressModel</td><td><pre> Enables using a custom address model for Colombia, overriding the legacy one.</pre></td><td>❌</td></tr><tr><td class="name">AutofillUseFieldRendererIdsInPasswordGeneration</td><td><pre> Kill switch: When enabled, <code>PasswordGenerationAgent::GenerationItemInfo</code>
  stores <code>FieldRendererId</code>s instead of <code>blink::WebInputElement</code>s and looks
  elements up in the current document.
@@ -563,7 +562,10 @@
  a time period. It also adds noise to the thresholds used. This is separate
  from the intervention feature so it does not interfere with field trial
  activation, as this blocklist is created for every user, and noise is decided
- prior to seeing a heavy ad.</pre></td><td>✅</td></tr><tr><td class="name">HlsEnforceManifestMimeAndNosniff</td><td><pre> Killswitch for enforcing HLS manifest MIME type and X-Content-Type-Options:
+ prior to seeing a heavy ad.</pre></td><td>✅</td></tr><tr><td class="name">HlsBlockCrossOriginManifestFrameAccess</td><td><pre> Killswitch for blocking cross-origin HLS manifests (and cross-origin manifest
+ redirects) from loading resources on the embedding frame&#039;s origin
+ (crbug.com/590071819).
+ Owner: tmathmeyer@chromium.org. Expiry: M165.</pre></td><td>✅</td></tr><tr><td class="name">HlsEnforceManifestMimeAndNosniff</td><td><pre> Killswitch for enforcing HLS manifest MIME type and X-Content-Type-Options:
  nosniff checks (crbug.com/590071819).</pre></td><td>✅</td></tr><tr><td class="name">HlsRestrictCrossOriginManifests</td><td><pre> Killswitch for rejecting tainted cross-origin HLS manifests and defaulting
  unspecified HLS fetches to CORS anonymous (crbug.com/590071819).</pre></td><td>✅</td></tr><tr><td class="name">HTMLTokenizerSimdScan</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HttpDiskCachePrewarming</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">IamfWebAudioStreamLayout</td><td><pre> Killswitch for rendering IAMF to the stream&#039;s channel layout when the sink
  prefers the stream layout (e.g. WebAudio MediaElementAudioSourceNode).
@@ -974,7 +976,10 @@
  Note that for Isolated Web Apps it is not possible to capture link
  navigations without scope extensions.</pre></td><td>✅</td></tr><tr><td class="name">WebAssemblyBaseline</td><td><pre> Enable WebAssembly baseline compilation (Liftoff).</pre></td><td>✅</td></tr><tr><td class="name">WebAssemblyExperimentalSharedEverything</td><td><pre> Enables WebAssembly Shared-Everything Threads.</pre></td><td>❌</td></tr><tr><td class="name">WebAssemblyLazyCompilation</td><td><pre> Enable WebAssembly lazy compilation (JIT on first call).</pre></td><td>✅</td></tr><tr><td class="name">WebAssemblyStackSwitching</td><td><pre> Enable WebAssembly Core stack switching.
  <a href="https://github.com/WebAssembly/stack-switching">https://github.com/WebAssembly/stack-switching</a></pre></td><td>❌</td></tr><tr><td class="name">WebAssemblyTiering</td><td><pre> Enable WebAssembly tiering (Liftoff -&gt; TurboFan).</pre></td><td>✅</td></tr><tr><td class="name">WebAssemblyTrapHandler</td><td><pre> Enable WebAssembly trap handler.</pre></td><td>❌</td></tr><tr><td class="name">WebAudioAudibilityHysteresis</td><td><pre> Controls whether WebAudio AudioContext has audibility hysteresis.</pre></td><td>✅</td></tr><tr><td class="name">WebAudioDeferPullStatusUpdate</td><td><pre> Use deferred pull status update instead of updating the status directly
- on audio thread. See <a href="https://crbug.com/40249972">https://crbug.com/40249972</a>.</pre></td><td>❌</td></tr><tr><td class="name">WebBluetooth</td><td><pre> Controls whether the Web Bluetooth API is enabled:
+ on audio thread. See <a href="https://crbug.com/40249972">https://crbug.com/40249972</a>.</pre></td><td>❌</td></tr><tr><td class="name">WebAudioSilentSinkSuspenderTimeout</td><td><pre> Overrides the silence timeout before WebAudio&#039;s SilentSinkSuspender pauses
+ the hardware output sink and switches to a fake sink.
+ Owner: tudorcretu@google.com
+ Expiry: When enabled by default or cleaned up after field trial.</pre></td><td>❌</td></tr><tr><td class="name">WebBluetooth</td><td><pre> Controls whether the Web Bluetooth API is enabled:
  <a href="https://webbluetoothcg.github.io/web-bluetooth/">https://webbluetoothcg.github.io/web-bluetooth/</a></pre></td><td>❌</td></tr><tr><td class="name">WebBluetoothCancelConnect</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">WebBluetoothNewPermissionsBackend</td><td><pre> Controls whether Web Bluetooth should use the new permissions backend. The
  new permissions backend uses ObjectPermissionContextBase, which is used by
  other device APIs, such as WebUSB. When enabled,
@@ -4234,7 +4239,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-        <strong>Updated</strong>: 2026-12-29. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
+        <strong>Updated</strong>: 2026-12-30. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
       </p>
     </div>
   </footer>
