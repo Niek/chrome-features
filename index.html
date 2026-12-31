@@ -1593,7 +1593,10 @@
  position:relative child.</pre></td><td>✅</td></tr><tr><td class="name">HitTestSkipChildFrameLifecycle</td><td><pre> Kill switch. Hit tests on a local root that can&#039;t enter child frames
  (such as elementFromPoint()) skip the lifecycle update of child frames.</pre></td><td>✅</td></tr><tr><td class="name">HrefTranslate</td><td>&mdash;</td><td>✅</td></tr><tr><td class="name">HstsTopLevelNavigationsOnly</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HTMLAdoptionAlgorithmNewSteps</td><td><pre> Extra steps in HTML Agency Adoption algorithm to remove elements from the
  formatting list when the internal loop reached the maximum number of
- iterations. This shipped in M148 and the flag can be removed in M150.</pre></td><td>✅</td></tr><tr><td class="name">HTMLAreaHreflangType</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HTMLBodyMarginPixelLength</td><td><pre> Kill switch for parsing &lt;body&gt;, &lt;frame&gt; and &lt;iframe&gt; margin attributes
+ iterations. This shipped in M148 and the flag can be removed in M150.</pre></td><td>✅</td></tr><tr><td class="name">HTMLAreaHreflangType</td><td>&mdash;</td><td>❌</td></tr><tr><td class="name">HTMLBodyMarginAttributePrecedence</td><td><pre> Kill switch for body margin attribute precedence and applying
+ container frame marginwidth/marginheight as presentation hints
+ without mutating body attributes.
+ <a href="https://crbug.com/41310601">https://crbug.com/41310601</a></pre></td><td>✅</td></tr><tr><td class="name">HTMLBodyMarginPixelLength</td><td><pre> Kill switch for parsing &lt;body&gt;, &lt;frame&gt; and &lt;iframe&gt; margin attributes
  as pixel lengths per the HTML rendering rules.
  <a href="https://crbug.com/554920796">https://crbug.com/554920796</a></pre></td><td>✅</td></tr><tr><td class="name">HTMLCommandActionsV2</td><td><pre> Additional default command/commandfor actions that aren&#039;t part of v1 of
  commands. When this flag is disabled only v1 actions (popover and dialog
@@ -3295,6 +3298,7 @@
         "dismissed_featured_enterprise_search_iph": "",
         "dismissed_gemini_iph": "",
         "dismissed_history_scope_promo": "",
+        "featured_agent_usage": "",
         "focused_srp_web_count": "",
         "is_in_bottom_position": "",
         "keyword_space_triggering_enabled": "",
@@ -3663,9 +3667,7 @@
         "sandbox_external_protocol_blocked": "",
         "shared_array_buffer_unrestricted_access_allowed": "",
         "show_picker_on_startup": "",
-        "using_default_avatar": "",
         "using_default_name": "",
-        "using_gaia_avatar": "",
         "was_auto_sign_in_first_run_experience_shown": "",
         "web_app": {
             "install": {
@@ -4239,7 +4241,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-        <strong>Updated</strong>: 2026-12-30. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
+        <strong>Updated</strong>: 2026-12-31. For the source code, see the <a href="https://github.com/Niek/chrome-features">GitHub repo</a>.
       </p>
     </div>
   </footer>
